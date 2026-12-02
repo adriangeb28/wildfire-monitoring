@@ -1,0 +1,439 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+
+\graphicspath{{../figures/}{../../docs/figures/}}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+
+\title{A Multi-Source Ingestion and Analysis System for\\Anomalous Wildfire Activity in Colombia}
+
+\author{\IEEEauthorblockN{C\'esar Ospina, Santiago Alfonso and Adri\'an Espinosa}
+\IEEEauthorblockA{Computer Engineering Program, School of Engineering\\
+Universidad Distrital Francisco Jos\'e de Caldas\\
+Bogot\'a, Colombia\\
+Codes: 20222020059, 20222020093, 20222020104}
+\thanks{Data Analysis Programming, semester 2026-II. Repository: \url{https://github.com/adriangeb28/wildfire-monitoring}}}
+
+\maketitle
+
+\begin{abstract}
+Colombia's fire regime is strongly seasonal and spatially concentrated, so the useful monitoring
+question is not how many fires were detected but how far current activity departs from what the
+season and the weather explain. We present a multi-source ingestion and analysis system that
+integrates the NASA FIRMS active-fire archive, the near-real-time VIIRS stream on two sensors and
+two Open-Meteo weather products into one canonical model, and that converts that model into a
+department-level activity indicator with declared limitations. Profiling 703\,633 archived
+detections showed that only 33.7\,\% of what the Colombian bounding box returns lies inside the
+country and that VIIRS yields 8.8 times more records than MODIS, so the system filters detections
+with a point-in-polygon test and builds its baseline per sensor rather than pooled. Recomputing a
+known January 2024 episode through the delivered pipeline reproduces an independent
+region-fixed-effects validation on 30 of 30 comparable departments, which is the evidence that the
+indicator published to the dashboard is the indicator that was validated.
+\end{abstract}
+
+\begin{IEEEkeywords}
+wildfire monitoring, data engineering, multi-source integration, idempotent ingestion, anomaly
+indicator, satellite active fire.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Fire is a seasonal presence in Colombia rather than an exceptional event, and the operational
+question a civil-protection office asks is comparative: where has activity gone past what the
+season and the weather justify. Between January and April the country carries roughly three
+quarters of its annual detections, May and June collapse by more than an order of magnitude, and
+within a single month the activity concentrates in a handful of departments. A report that states
+``1\,200 detections today'' therefore carries almost no information, because the same figure is
+ordinary in Vichada in February and extraordinary in Choc\'o in June. Answering the comparative
+question requires three things that raw satellite feeds do not provide: a national administrative
+frame, a multi-year baseline for the same calendar window, and a way to separate unusual activity
+from unusual weather.
+
+Satellite active-fire products are the only open data that can support this at national scale.
+NASA's Fire Information for Resource Management System distributes the MODIS Collection 6 and VIIRS
+375\,m active-fire products \cite{firms,giglio}, which detect combustion through middle-infrared
+radiance and report Fire Radiative Power as the intensity measure \cite{kaufman}. These are
+\emph{detection} products: each record is a pixel flagged as anomalously hot, and a single fire may
+produce dozens of records across overpasses and sensors. The distinction between a detection and a
+fire is well known in that literature and it is the reason event grouping appears in any serious
+design. Weather context comes from the ERA5 reanalysis \cite{era5}, accessed through the
+Open-Meteo programmatic interface \cite{openmeteo}, which exposes hourly point series under an
+open licence.
+
+The engineering problem is not the analysis; it is that the four sources disagree on nearly
+everything that a join depends on. They differ in format (CSV and JSON), in access method (a bulk
+archive and an area API), in update behaviour (near-real-time with roughly three hours of latency
+against a reanalysis whose most recent days are revised), in time zone (UTC in the fire products,
+local time in the weather API unless explicitly forced), in coordinate convention (a bounding box
+spanning five countries), and most fundamentally in the absence of identifiers: neither product
+supplies a stable key for a detection, so idempotent ingestion requires deriving one.
+
+This paper reports the system we built for that problem, and it is organised around what we
+measured rather than what we assumed. Section~\ref{sec:method} describes the sources, the
+canonical model, the ingestion contract and the indicator. Section~\ref{sec:results} reports the
+data-quality findings that shaped the design, the validation of the indicator against an
+independent computation, and the test suite. Section~\ref{sec:discussion} states what the system
+does not do, and the paper closes with the work those gaps imply.
+
+Our contribution is not a new detection algorithm nor a new reanalysis: it is the engineering of a
+reproducible Colombian dataset and the construction of a baseline that survives the discontinuities
+these sources actually have. Three of those discontinuities are quantified below, and each one
+invalidates a simpler design that a reader might reasonably have chosen.
+
+\section{Methods and Materials}
+\label{sec:method}
+
+\subsection{Sources and the canonical model}
+
+Four sources were validated by querying them for real before any code was designed
+(Table~\ref{tab:sources}). Two are historical and two are periodically updated; two return CSV and
+two return JSON; two are fire products and two are weather products. The Colombian geographic
+scope was chosen because it is covered by all four, which is not true of several sources the
+assignment suggests: NOAA Storm Events and NWS products contain no data for Colombia, so adopting
+one would have produced a four-source design with two structurally empty sources.
+
+\begin{table}[t]
+\centering
+\caption{The four validated sources.}
+\label{tab:sources}
+\small
+\begin{tabular}{@{}p{1.45cm}p{1.6cm}p{1.5cm}p{1.5cm}@{}}
+\toprule
+& \textbf{Archive} & \textbf{ERA5} & \textbf{NRT} \\
+\midrule
+Role & historical & historical & incremental \\
+Format & CSV & JSON & CSV \\
+Auth. & API key & none & API key \\
+Update & 5-month correction & days & $\sim$3\,h \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The canonical model has six operational tables and four domain tables. The operational tables are
+the source catalogue, an auditable record per ingestion run, a per-source incremental state, the
+canonical observation, a grouping table, and a quarantine table. The domain tables carry the
+hazard-specific attributes: a detection table with brightness temperatures, Fire Radiative Power,
+a harmonised confidence level and the per-sensor identity; a fire-event table with its centroid,
+time span and declared clustering parameters; a membership table; and a long-format weather series.
+
+Three modelling decisions carry most of the weight. First, the canonical identifier is a SHA-256
+hash over source, satellite, position and timestamp rather than a serial number, because no source
+supplies one and a derived key makes ingestion idempotent across machines and re-runs. Second,
+every observation carries a content hash of its normalised row, so that the same identifier
+arriving with different content is representable as a \emph{revision} rather than as a duplicate;
+without that column the five-month replacement of near-real-time records by standard-processing
+records would be inexpressible. Third, weather does not enter the observation table at all: a
+weather reading is a sample of a continuous field rather than a discrete occurrence, so it is
+stored as a series keyed by department and time and reaches the fire data through that key. This
+is a deliberate departure from a one-row-per-source-record reading of the model, and we take it
+because forcing a series into an event table either duplicates rows or invents events.
+
+\subsection{Ingestion contract}
+
+Historical loading partitions the archive into five-day windows, the maximum the area API accepts,
+and names each landing file after its window start. Re-running a range therefore rewrites the same
+names and the downstream layer ignores what it has already processed, which is the idempotency the
+assignment requires of the historical mode. A year is 73 windows per sensor.
+
+Incremental loading rests on the observation that the near-real-time endpoint offers no
+``updated since'' parameter and returns neither an ETag nor a Last-Modified header; we retain the
+response headers as evidence of that absence. The only available mechanism is therefore a signed
+watermark on observation time combined with a per-row content hash, and the poll requests a
+two-day window with a one-day overlap and lets a registry decide what is new. The registry, a
+small SQLite database, holds every landing file processed with its digest, every record key seen
+with its last content hash, and every output file committed. A record seen before with the same
+hash is a duplicate of the overlap and is dropped; with a different hash it is kept and marked
+revised. Outputs are written to a temporary name and renamed, and the registry commits in a single
+transaction afterwards, so the watermark advances only after the data is durable. If a run dies
+between the write and the commit, the next start-up removes the uncommitted outputs and the
+overlap window recovers the data; the overlap is the recovery policy, not redundancy.
+
+\subsection{Validation, quarantine and event grouping}
+
+Validation rules were not designed in the abstract; each answers a problem observed in the samples,
+and in the implementation the rule and its evidence are kept together in the source so the code
+reads as the specification. Required fields are never imputed: a row without position, time,
+sensor or Fire Radiative Power is quarantined with a reason, because imputing a position would
+invent a detection, which is a worse error than losing one. Optional fields are nulled and flagged
+instead of dropped, so a physically implausible brightness temperature becomes a null with a flag
+while the record survives. Outliers are flagged and never deleted, because Fire Radiative Power is
+heavy-tailed and its extreme values are the events the user cares about. Weather gaps of up to
+three hours are interpolated and marked, and longer gaps are left null.
+
+Grouping detections into fires requires distinguishing three populations that the word
+``duplicate'' conflates. Exact duplicates, delivered because two polls overlapped, are removed.
+Revisions, where the same detection changes value, are retained and marked. Near-duplicates, which
+are several detections of one fire from different overpasses and sensors, must not be removed at
+all: in our working sample 44.5\,\% of records share a one-kilometre cell on the same day, but at a
+100-metre tolerance only 1.4\,\% do, so a ``duplicate rate'' for this data is a function of the
+tolerance and not a property of the data. The delivered grouping rule collects detections by
+department, day and a 0.01$^\circ$ cell (about 1.1\,km) and counts distinct cells as fire events.
+The magnitude is justified by the 375\,m VIIRS footprint and the roughly one-kilometre cross-sensor
+geolocation spread, but the rule has no temporal chaining and has never been scored against a
+labelled set; we return to this in Section~\ref{sec:discussion}.
+
+\subsection{The activity indicator}
+
+The indicator compares, per department and day, the observed detection count with an expected
+count:
+
+\begin{equation}
+\text{expected} = \max\!\left(1,\; B_{r,s}\cdot\phi(T,V,P)\right),
+\qquad
+\text{ratio} = \frac{n}{\text{expected}},
+\label{eq:main}
+\end{equation}
+
+where $B_{r,s}$ is the baseline for department $r$ and sensor $s$, and $\phi$ is a dimensionless
+weather factor equal to one at reference conditions (28\,$^\circ$C maximum temperature, 5\,km/h
+maximum wind, no precipitation):
+
+\begin{equation}
+\phi = \frac{(T/10)\left(1+V/20\right)/\left(1+P/5\right)}
+{\left(28/10\right)\left(1+5/20\right)} .
+\label{eq:phi}
+\end{equation}
+
+The level is the band the observation occupies, and there are two band systems because the two
+available baselines carry different information. When a multi-year baseline exists the level is
+taken from the \emph{percentile} of the observation within the baseline years, at 10, 25, 75 and
+90; a percentile is bounded and robust to the heavy tail. When no multi-year baseline exists for
+that calendar window the level is taken from the ratio bands at 0.5, 0.9, 1.5 and 3.0, because a
+rank over three days is not a distribution. The system records which case applied, per row, so the
+dashboard can state it instead of averaging the two regimes together.
+
+Every threshold and constant lives in a configuration file with identical built-in defaults, so a
+missing file cannot change a published number silently, and the governance dataset republishes the
+bands as rows, which is how the dashboard displays the rules that produced the levels rather than a
+copy of them. The system also publishes a sensitivity measure: the share of department-days that
+change level when the band edges are shifted by $\pm 20\,\%$ or by half a level, so that a reader
+can see how much of the classification is decided by the thresholds rather than by the data.
+
+\subsection{Architecture and implementation}
+
+The pipeline follows the reference architecture: sources, a landing zone of byte-exact payloads,
+a typed and validated layer in Parquet, an analytical layer, and the presentation layer
+(Fig.~\ref{fig:arch}). Orchestration is delegated to Apache Airflow \cite{airflow} with the TaskFlow
+API, and the analytical layer runs on Apache Spark in local mode \cite{spark}, reading every
+partition as a single DataFrame. The state registry is SQLite and the canonical relational schema
+is provided as DDL and mounted into a PostGIS service; storage in the running pipeline is Parquet,
+a choice we justify by the volume and state as a limitation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{w2_architecture.png}
+\caption{The deployed architecture. Sources feed a landing zone of byte-exact payloads, which the
+silver layer types and validates into Parquet, which the gold layer aggregates with Spark into the
+four datasets the dashboards read. Airflow orchestrates all three layers inside Docker Compose.}
+\label{fig:arch}
+\end{figure}
+
+The presentation layer is two Plotly Dash applications \cite{plotlydash,dbc} that read only the
+published datasets: a governance dashboard for the technical audience and a monitoring dashboard
+for the functional user, a risk analyst in a departmental emergency-management office. The
+separation follows the user analysis: the two audiences ask different questions, and a single
+dashboard serving both serves neither.
+
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{What the data actually looks like}
+
+Mapping the four sources before building anything produced findings that changed the design. Three
+of them are decisive.
+
+\textbf{The bounding box is not the country.} Of 703\,633 detections returned for the Colombian
+bounding box in 2024, only 236\,997 (33.7\,\%) lie inside Colombia; in a November sample the share
+was 50.0\,\%, and the difference follows the fire season of the neighbouring countries. A pipeline
+that skips the point-in-polygon filter does not measure Colombia, it measures part of five
+countries.
+
+\textbf{The instrument is a level shift, not a shape change.} Over the same year and area, VIIRS
+returns 319\,981 and 311\,832 detections on its two sensors against 71\,820 for MODIS, and the mean
+Fire Radiative Power is 32.43 against 9.08\,MW. The two VIIRS sensors agree within 2.6\,\%, so they
+can be pooled once the factor is written down, but MODIS and VIIRS cannot: presenting a VIIRS count
+against a MODIS baseline produces an 8.8-fold anomaly that comes from the instrument
+(Fig.~\ref{fig:season}). The monthly series also shows that the seasonality is identical across
+sensors, which means the sensor difference is a change in level and not in shape, so a per-sensor
+baseline works and a pooled one does not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sensor_seasonality_2024.png}
+\caption{Monthly detections per sensor, 2024. The seasonality is strong and identical across
+sensors; the difference between VIIRS and MODIS is a shift in level.}
+\label{fig:season}
+\end{figure}
+
+\textbf{Weather sets the scale of a normal day.} Over 108\,735 department-days, vapour pressure
+deficit correlates $+0.83$ with daily detections and seven-day accumulated rainfall $-0.69$. A raw
+comparison between two departments with different weather is measuring the weather, which is the
+justification for the $\phi$ term and also the reason it is a covariate rather than a fitted model:
+with a two-day live window there is nothing to fit against.
+
+Six further findings are recorded with the record that exhibits each: acquisition time is a
+four-digit clock without zero padding, so 436 of 2\,220 records carry three digits and an integer
+cast silently changes meaning; one record reports Fire Radiative Power of exactly zero, which
+cannot be a fire; the same fire appears as three near-identical records within 700\,m and the same
+minute, which is the empirical case for grouping; the confidence field is a code rather than a
+percentage, so a threshold such as \code{confidence > 50} retains none of the VIIRS records; the
+near-real-time endpoint returns zero rows for historical dates, so archive and stream are not
+interchangeable; and the weather API returns local time unless UTC is requested, a silent
+five-hour shift against the fire products.
+
+\subsection{Validation of the indicator}
+
+The indicator method was validated on a known episode: the January 2024 window against the same
+window in 2019--2023, using daily panels with department fixed effects so that a department's
+weather is compared with its own history rather than with another department's. This removes the
+confounding between ``department with high vapour pressure deficit'' and ``department that burns'',
+which reverses the sign of the coefficient if ignored.
+
+The final delivery moves that method into the product. The baseline is materialised once as a
+reference table of 192 rows covering 32 departments and six years for the baseline sensor, and the
+analytical job joins the current data to it. Recomputing the same episode from the product's own
+code yields 25\,335 observed detections against a baseline mean of 19\,222, a national ratio of
+1.32, and 18 of 32 departments at the top level. The percentile agrees with the independent
+validation on 30 of 30 departments that have the same number of baseline years; the two remaining
+departments differ only because the earlier computation discarded years without archive data while
+the product counts a year with no detections as a real zero, taking their baseline from three and
+four years instead of five. That divergence is itself informative: it is the instability the
+minimum-baseline-years setting exists to warn about.
+
+The cross-check also exposed a unit defect worth reporting because it is the kind that survives
+review. The precipitation field in the offline panel is an accumulation over the window, reaching
+1\,498\,mm for a January on the Pacific coast, while the weather factor of Eq.~\ref{eq:phi} is
+calibrated on a daily amount. Using the accumulation directly collapsed the factor to about 0.005,
+pushed the expected value to its floor of one detection, and inflated the affected ratios to
+142-fold. The correction is a single division by the window length, and the general lesson is that
+units must be declared per column and converted at exactly one place.
+
+\begin{table}[t]
+\centering
+\caption{Test suite. The 19 pipeline tests use recorded responses and make no live call; the 26
+indicator and baseline tests use the standard library alone.}
+\label{tab:tests}
+\small
+\begin{tabular}{@{}p{4.2cm}r p{2.2cm}@{}}
+\toprule
+\textbf{Group} & \textbf{n} & \textbf{Scope} \\
+\midrule
+Landing envelopes & 4 & schema and integrity \\
+Fire preprocessing & 7 & time, units, quarantine \\
+Weather preprocessing & 3 & gaps, types, schema \\
+Idempotency and lineage & 5 & registry, overlap \\
+Orphan safety & 2 & regression \\
+Indicator definition & 15 & bands, weather, config \\
+Historical baseline & 11 & aggregation, percentile \\
+\midrule
+\textbf{Total} & \textbf{47} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Engineering results}
+
+The system is reproducible from the repository with two commands for the stack and one per
+dashboard. Idempotency is demonstrated rather than asserted: a second execution over the same
+landing files short-circuits and writes nothing, and the committed manifest records successive runs
+with their duplicate and revision counts. Two reproducibility defects were found during the final
+delivery and fixed. A dependency pin specified a pandas release that ships no binary wheel for the
+documented Python version, so the advertised installation command fell back to a source build that
+never completed on Windows; and the requirements file declared the same HTTP library twice with
+incompatible constraints, which is invisible until a clean environment resolves it.
+
+The test suite (Table~\ref{tab:tests}) is deliberately shaped by failure rather than by coverage.
+Two of its tests exist because the project broke in those exact ways: one pins the decision to flag
+rather than delete an extreme Fire Radiative Power value, because deleting it would have removed a
+real fire observed three times; and two pin the fix for a cleanup routine that deleted the
+repository's own committed outputs on a fresh clone, because the ingestion registry is a git-ignored
+file and the routine treated ``unknown'' as ``orphan''. The indicator and baseline tests run
+without a JVM or a dataframe library, which is what allowed them to be executed and verified on a
+machine where the analytical stack could not be installed.
+
+\section{Limitations and Conclusions}
+\label{sec:discussion}
+
+A system evaluated on what it claims is worth more than one evaluated on what it hides, so the
+gaps are stated as results.
+
+The canonical relational schema is a specification, not a populated warehouse: the DDL implements
+the course model and is mounted into a PostGIS service, but no pipeline module writes to it, and
+the two representations are kept consistent by hand rather than by a loader. A multi-year
+historical reload was not executed in the environment where this work was assembled, so the
+archive volume is a measurement while its end-to-end reload is an estimate. Event identification
+is a declared heuristic without an evaluation: the one-kilometre cell is defensible in magnitude
+and unjustified in detail, with no sensitivity analysis on the cell size and no
+precision-and-recall against a labelled set of known fires. The weather term is a covariate with
+national reference constants, and its appropriate reading is that the same count is less surprising
+on a dry and windy day, not that the model explains the variance. Finally, the live analytical
+layer reflects a short observation window, so its panels demonstrate mechanism rather than trend;
+the historical-versus-current panel uses the archived episode and is labelled as a method
+validation rather than as a statement about the present.
+
+Within those limits the system does what it set out to do. It brings four heterogeneous sources
+into one trustworthy model with provenance down to the source line; it ingests idempotently with a
+watermark, a content hash and a recovery policy; it finds the traps in the data by measurement and
+handles them with the evidence preserved next to the rule; and it publishes an indicator whose
+bands are configurable, whose basis is recorded per row, whose sensitivity is quantified and whose
+computation reproduces an independent validation on every comparable department.
+
+Three lines of work follow directly. Event identification should become the connected-component
+clustering the design specifies, in space and time, and it must then be scored against a labelled
+set so that the two thresholds can be chosen rather than assumed. The storage layer should be
+finished so that the canonical schema is the operational store and the columnar files are an
+export. And with a full multi-year panel the weather term can be fitted rather than assumed,
+which would let the fitted and covariate versions be compared on the same episodes and would
+answer the question this paper can only bound: how much of an anomaly is weather, and how much is
+something else.
+
+\begin{thebibliography}{10}
+
+\bibitem{firms} NASA EOSDIS LANCE, ``Fire Information for Resource Management System (FIRMS): active
+fire data, area API and archive,'' 2026. [Online]. Available:
+\url{https://firms.modaps.eosdis.nasa.gov/}
+
+\bibitem{giglio} L. Giglio, W. Schroeder and C. O. Justice, ``The Collection 6 MODIS active fire
+detection algorithm and fire products,'' \emph{Remote Sensing of Environment}, vol. 178,
+pp. 31--41, 2016.
+
+\bibitem{kaufman} Y. J. Kaufman and C. O. Justice, ``MODIS fire detection and fire products,'' in
+\emph{MODIS Handbook}, 1998.
+
+\bibitem{era5} H. Hersbach et al., ``The ERA5 global reanalysis,'' \emph{Q. J. R. Meteorol. Soc.},
+vol. 146, no. 730, pp. 1999--2049, 2020.
+
+\bibitem{openmeteo} Open-Meteo, ``Historical weather API (ERA5) and forecast API,'' CC-BY 4.0, 2026.
+[Online]. Available: \url{https://open-meteo.com/en/docs}
+
+\bibitem{airflow} Apache Software Foundation, ``Apache Airflow 2.10.5 documentation: TaskFlow API and
+scheduling,'' 2025. [Online]. Available:
+\url{https://airflow.apache.org/docs/apache-airflow/2.10.5/}
+
+\bibitem{spark} Apache Software Foundation, ``Apache Spark 3.5.3 documentation: Spark SQL, DataFrames
+and Parquet files,'' 2025. [Online]. Available: \url{https://spark.apache.org/docs/3.5.3/}
+
+\bibitem{plotlydash} Plotly Technologies Inc., ``Dash Python user guide,'' 2026. [Online]. Available:
+\url{https://dash.plotly.com/}
+
+\bibitem{dbc} Faculty.ai, ``Dash Bootstrap Components v2.0 documentation,'' 2026. [Online].
+Available: \url{https://dash-bootstrap-components.opensource.faculty.ai/}
+
+\bibitem{dama} DAMA International, \emph{DAMA-DMBOK: Data Management Body of Knowledge}, 2nd ed.,
+ch. 13, 2017.
+
+\bibitem{geoboundaries} geoBoundaries, ``Colombia ADM1 administrative boundaries,'' ODbL 1.0, 2026.
+[Online]. Available: \url{https://www.geoboundaries.org}
+
+\end{thebibliography}
+
+\end{document}

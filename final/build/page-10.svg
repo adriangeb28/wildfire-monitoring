@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="56" y="46" width="40" height="4" fill="#0072B2"/>
+  <text x="108" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">09 · THE INDICATOR</text>
+  <text x="56" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1F2937">Expected = baseline × weather factor</text>
+
+  <rect x="56" y="140" width="470" height="150" rx="8" fill="#F4F6F9"/>
+  <text x="80" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0072B2">expected = max(1, B · φ)</text>
+  <text x="80" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">B is the baseline for the department and sensor: five years of</text>
+  <text x="80" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">the same calendar window, never pooled across instruments.</text>
+  <text x="80" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">φ is 1.0 at 28 °C, 5 km/h and no rain; hot, dry and windy raises it.</text>
+
+  <rect x="552" y="140" width="352" height="150" rx="8" fill="#FDF1E3"/>
+  <text x="576" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2937">Two band systems, recorded per row</text>
+  <text x="576" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">Multi-year baseline → percentile of the observation</text>
+  <text x="576" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">No baseline for the window → ratio bands</text>
+  <text x="576" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">The column indicator_basis says which one applied,</text>
+  <text x="576" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">so the dashboard can state it instead of averaging them.</text>
+
+  <rect x="56" y="318" width="848" height="34" fill="#1F2937"/>
+  <text x="80" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">LEVEL</text>
+  <text x="300" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">RATIO ≤</text>
+  <text x="440" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">PERCENTILE ≤</text>
+  <text x="640" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">READING</text>
+
+  <text x="80" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0072B2">Very low</text>
+  <text x="300" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">0.50</text>
+  <text x="440" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">10</text>
+  <text x="640" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">well below expectation</text>
+  <rect x="56" y="388" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="80" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#009E73">Low</text>
+  <text x="300" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">0.90</text>
+  <text x="440" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">25</text>
+  <text x="640" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">below expectation</text>
+  <rect x="56" y="420" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="80" y="442" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#E69F00">Normal</text>
+  <text x="300" y="442" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">1.50</text>
+  <text x="440" y="442" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">75</text>
+  <text x="640" y="442" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">inside the usual range</text>
+  <rect x="56" y="452" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="80" y="474" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#D55E00">Elevated</text>
+  <text x="300" y="474" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">3.00</text>
+  <text x="440" y="474" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">90</text>
+  <text x="640" y="474" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">worth a look</text>
+  <rect x="56" y="484" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="80" y="506" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#B91C1C">Extreme</text>
+  <text x="300" y="506" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">open</text>
+  <text x="440" y="506" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">100</text>
+  <text x="640" y="506" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">above every baseline year</text>
+
+  <text x="904" y="530" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">10 / 16</text>
+</svg>

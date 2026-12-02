@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="10" height="540" fill="#0072B2"/>
+
+  <text x="72" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2" letter-spacing="1.6">DATA ANALYSIS PROGRAMMING · SEMESTER 2026-II</text>
+
+  <text x="72" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#1F2937">Wildfire Monitoring</text>
+  <text x="72" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="400" fill="#6C757D">A multi-source system for anomalous fire activity in Colombia</text>
+
+  <rect x="72" y="316" width="120" height="4" fill="#E69F00"/>
+
+  <text x="72" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1F2937">César Ospina · Santiago Alfonso · Adrián Espinosa</text>
+  <text x="72" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6C757D">Computer Engineering Program, School of Engineering</text>
+  <text x="72" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6C757D">Universidad Distrital Francisco José de Caldas</text>
+
+  <rect x="72" y="456" width="816" height="1" fill="#D8DEE6"/>
+  <text x="72" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">github.com/adriangeb28/wildfire-monitoring · tag v1.0-final</text>
+  <text x="888" y="486" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">Final delivery</text>
+</svg>

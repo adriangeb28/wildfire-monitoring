@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="56" y="46" width="40" height="4" fill="#0072B2"/>
+  <text x="108" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">03 · SOURCES</text>
+  <text x="56" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1F2937">Four sources, validated before anything was designed</text>
+
+  <rect x="56" y="128" width="848" height="34" fill="#1F2937"/>
+    <text x="248" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">F1 · FIRMS archive</text>
+  <text x="432" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">F2 · ERA5 historical</text>
+  <text x="616" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">F3 · FIRMS NRT</text>
+  <text x="790" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">F4 · forecast</text>
+
+  <text x="72" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6C757D">ROLE</text>
+  <text x="248" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">historical</text>
+  <text x="432" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">historical</text>
+  <text x="616" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">incremental</text>
+  <text x="790" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">incremental</text>
+  <rect x="56" y="210" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6C757D">FORMAT</text>
+  <text x="248" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">CSV</text>
+  <text x="432" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">JSON</text>
+  <text x="616" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">CSV</text>
+  <text x="790" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">JSON</text>
+  <rect x="56" y="254" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6C757D">AUTH</text>
+  <text x="248" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">MAP_KEY</text>
+  <text x="432" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">none</text>
+  <text x="616" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">MAP_KEY</text>
+  <text x="790" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">none</text>
+  <rect x="56" y="298" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6C757D">UPDATE</text>
+  <text x="248" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">5-month SP correction</text>
+  <text x="432" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">reanalysis, days</text>
+  <text x="616" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">~3 h after overpass</text>
+  <text x="790" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">hourly</text>
+  <rect x="56" y="342" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6C757D">LICENCE</text>
+  <text x="248" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">NASA EOSDIS</text>
+  <text x="432" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">CC-BY 4.0</text>
+  <text x="616" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">NASA EOSDIS</text>
+  <text x="790" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">CC-BY 4.0</text>
+
+  <rect x="56" y="404" width="848" height="88" rx="6" fill="#FFF7E6"/>
+  <text x="76" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2937">Two properties force the design</text>
+  <text x="76" y="456" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">F1 and F3 are the same instruments in two processing states, so historical records are mutable.</text>
+  <text x="76" y="476" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">F2 and F4 are two different models of the same quantity and must not be concatenated silently.</text>
+
+  <rect x="56" y="504" width="848" height="1" fill="#D8DEE6"/>
+  <text x="904" y="530" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">4 / 16</text>
+</svg>
+

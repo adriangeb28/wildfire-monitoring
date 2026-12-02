@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 import dash_bootstrap_components as dbc
 import pandas as pd
 import plotly.express as px
@@ -11,10 +13,25 @@ from dashboard.utils import (
     PALETTE,
     apply_standard_layout,
     build_header,
+    load_gold_or_none,
     load_latest_gold,
+    load_region_geojson,
 )
 
 SEVERITY_ORDER = ["Very low", "Low", "Normal", "Elevated", "Extreme"]
+
+LEVEL_RANK = {level: index for index, level in enumerate(SEVERITY_ORDER)}
+
+#: The limitations of the indicator, repeated in the dashboard on purpose: an
+#: indicator shown without its limits reads as a claim about the future.
+INDICATOR_LIMITATIONS = (
+    "Detections are 375 m pixel flags, not fires; the dashboard counts pixels, not hectares.",
+    "The weather term is a dimensionless covariate, not a fitted fire-weather index.",
+    "One centroid weather value per department is not an area average (ERA5 cells are about 28 km).",
+    "The percentile scale needs five or more baseline years; the live rows use a recent-window baseline.",
+    "A department can be quiet overall and still hold one large fire.",
+    "The indicator describes anomalous activity relative to expectation. It is not a forecast.",
+)
 
 
 def _kpi_card(title: str, value: str, subtitle: str, accent_color: str) -> dbc.Card:
@@ -32,6 +49,12 @@ def _kpi_card(title: str, value: str, subtitle: str, accent_color: str) -> dbc.C
 
 
 def _build_severity_donut(df: pd.DataFrame) -> go.Figure:
+    """Severity distribution as a ranked bar, not a pie.
+
+    The dashboard guideline is explicit: use a bar, not a pie, once there are more
+    than three categories. The indicator has five, and a bar also lets the levels keep
+    their natural order instead of starting wherever the slice happens to be.
+    """
     counts = (
         df["anomaly_level"]
         .value_counts()
@@ -40,27 +63,29 @@ def _build_severity_donut(df: pd.DataFrame) -> go.Figure:
     )
     counts.columns = ["anomaly_level", "region_days"]
     counts = counts[counts["region_days"] > 0]
+    total = int(counts["region_days"].sum())
 
-    fig = px.pie(
-        counts,
-        names="anomaly_level",
-        values="region_days",
-        hole=0.48,
-        color="anomaly_level",
-        color_discrete_map=ANOMALY_COLORS,
-        category_orders={"anomaly_level": SEVERITY_ORDER},
+    fig = go.Figure(
+        go.Bar(
+            x=counts["region_days"],
+            y=counts["anomaly_level"],
+            orientation="h",
+            marker_color=[ANOMALY_COLORS.get(level, PALETTE["grey"])
+                          for level in counts["anomaly_level"]],
+            text=[f"{int(v):,} ({100.0 * v / total:.0f}%)" if total else f"{int(v):,}"
+                  for v in counts["region_days"]],
+            textposition="outside",
+            hovertemplate=("<b>%{y}</b><br>Department-days: %{x:,}<extra></extra>"),
+        )
     )
-    fig.update_traces(
-        textinfo="label+percent",
-        hovertemplate="<b>Severity: %{label}</b><br>Department-Days: %{value}<br>Share: %{percent}<extra></extra>",
-    )
+    fig.update_yaxes(categoryorder="array", categoryarray=list(reversed(SEVERITY_ORDER)))
     return apply_standard_layout(
         fig,
         title="Wildfire Alert Severity Distribution (Department-Days)",
-        xaxis_title="",
+        xaxis_title="Department-days",
         yaxis_title="",
         source_note="Source: Gold Layer Storytelling Parquet (Weather-Conditioned Anomaly Classification)",
-        show_legend=True,
+        show_legend=False,
     )
 
 
@@ -331,6 +356,193 @@ def _build_narrative_summary(df: pd.DataFrame) -> dbc.Card:
     )
 
 
+def _empty_figure(message: str, title: str, x_title: str, y_title: str) -> go.Figure:
+    fig = go.Figure()
+    fig.add_annotation(text=message, showarrow=False, x=0.5, y=0.5, xref="paper", yref="paper",
+                       font=dict(size=12, color=PALETTE["grey"]))
+    return apply_standard_layout(fig, title=title, xaxis_title=x_title, yaxis_title=y_title,
+                                 show_legend=False)
+
+
+def _build_events_map(story_df: pd.DataFrame, events_df: pd.DataFrame | None,
+                      geojson: dict | None) -> go.Figure:
+    """Recent fire events on a map, coloured by the department's current level."""
+    title = "Recent fire events and current activity level"
+    fig = go.Figure()
+    shaded = False
+
+    if geojson and story_df is not None and not story_df.empty:
+        ranked = (
+            story_df.assign(rank=story_df["indicator_level"].map(LEVEL_RANK))
+            .dropna(subset=["rank"])
+            .groupby("region_id", as_index=False)["rank"].max()
+        )
+        if not ranked.empty:
+            fig.add_trace(go.Choropleth(
+                geojson=geojson,
+                locations=ranked["region_id"],
+                z=ranked["rank"],
+                featureidkey="properties.shapeISO",
+                colorscale=[[0.0, PALETTE["blue"]], [0.25, PALETTE["green"]],
+                            [0.5, PALETTE["orange"]], [0.75, PALETTE["vermilion"]],
+                            [1.0, "#B91C1C"]],
+                zmin=0,
+                zmax=max(len(SEVERITY_ORDER) - 1, 1),
+                marker_line_color="white",
+                marker_line_width=0.5,
+                colorbar=dict(title="Level", thickness=12,
+                              tickvals=list(range(len(SEVERITY_ORDER))),
+                              ticktext=SEVERITY_ORDER),
+                hovertemplate="<b>%{location}</b><br>Highest level index: %{z}<extra></extra>",
+                name="Department level",
+            ))
+            shaded = True
+
+    if events_df is not None and not events_df.empty:
+        weight = events_df["detection_count"].astype(float).clip(lower=1.0)
+        fig.add_trace(go.Scattergeo(
+            lon=events_df["longitude"],
+            lat=events_df["latitude"],
+            mode="markers",
+            marker=dict(size=(weight ** 0.5 * 4).clip(upper=26),
+                        color=PALETTE["vermilion"], opacity=0.55,
+                        line=dict(width=0.5, color="white")),
+            text=(events_df["region_name"].astype(str) + " · "
+                  + events_df["metric_date"].astype(str)),
+            customdata=events_df[["detection_count", "frp_max_mw"]].to_numpy(),
+            hovertemplate=("<b>%{text}</b><br>Detections: %{customdata[0]:,.0f}"
+                           "<br>Max FRP: %{customdata[1]:,.1f} MW<extra></extra>"),
+            name="Fire events (~1 km cells)",
+        ))
+
+    if not fig.data:
+        return _empty_figure(
+            "No events_*.parquet in datalake_gold/ yet: run the Gold job to build the map",
+            title, "Longitude", "Latitude")
+
+    fig.update_geos(
+        projection_type="mercator",
+        fitbounds="locations",
+        visible=not shaded,          # the choropleth already draws the country
+        showcountries=not shaded,
+        scope="south america",
+        bgcolor="white",
+    )
+    fig.update_layout(height=470)
+    return apply_standard_layout(fig, title=title, xaxis_title="", yaxis_title="",
+                                 show_legend=True, height=470)
+
+
+def _build_baseline_fig(baseline_df: pd.DataFrame | None) -> go.Figure:
+    """Historical-versus-current: the observed window against its multi-year baseline."""
+    title = "Historical versus current — observed window against the archive baseline"
+    if baseline_df is None or baseline_df.empty:
+        return _empty_figure(
+            "No baseline_*.parquet in datalake_gold/ yet: run the Gold job to build it",
+            title, "Detections in the window", "Department")
+
+    frame = baseline_df.copy()
+    frame["ratio"] = pd.to_numeric(frame["baseline_ratio"], errors="coerce")
+    frame = frame.sort_values("ratio", ascending=False).head(12)
+    frame = frame.sort_values("baseline_ratio")
+
+    fig = go.Figure()
+    fig.add_trace(go.Bar(
+        y=frame["region_name"], x=pd.to_numeric(frame["baseline_mean"], errors="coerce"),
+        orientation="h", name="Baseline mean (earlier years)", marker_color=PALETTE["sky"],
+        hovertemplate="<b>%{y}</b><br>Baseline: %{x:,.1f} detections<extra></extra>",
+    ))
+    fig.add_trace(go.Bar(
+        y=frame["region_name"], x=pd.to_numeric(frame["observed_detections"], errors="coerce"),
+        orientation="h", name="Observed", marker_color=PALETTE["vermilion"],
+        customdata=frame[["baseline_ratio", "indicator_level"]].to_numpy(),
+        hovertemplate=("<b>%{y}</b><br>Observed: %{x:,.0f} detections<br>"
+                       "Ratio: %{customdata[0]:.2f} · %{customdata[1]}<extra></extra>"),
+    ))
+    fig.update_layout(barmode="group")
+
+    first = baseline_df.iloc[0]
+    years = int(float(first.get("n_baseline_years", 0) or 0))
+    note = (f"Window {first.get('window_label', 'n/a')} · sensor {first.get('sensor', 'n/a')} · "
+            f"{years} baseline years · top 12 departments by observed/baseline")
+    fig.add_annotation(text=note, xref="paper", yref="paper", x=0, y=-0.22,
+                       showarrow=False, font=dict(size=10, color=PALETTE["grey"]),
+                       xanchor="left")
+    return apply_standard_layout(fig, title=title,
+                                 xaxis_title="Detections in the window",
+                                 yaxis_title="Department", show_legend=True, height=430)
+
+
+def _build_indicator_panel(story_df: pd.DataFrame, governance_df: pd.DataFrame,
+                           basis: str) -> list:
+    """The indicator as a first-class panel: current levels, rules and limitations."""
+    counts = (story_df["indicator_level"].value_counts()
+              if story_df is not None and not story_df.empty else pd.Series(dtype=int))
+    total = int(counts.sum())
+    columns = []
+    for level in SEVERITY_ORDER:
+        count = int(counts.get(level, 0))
+        share = (100.0 * count / total) if total else 0.0
+        columns.append(dbc.Col(
+            dbc.Card(dbc.CardBody([
+                html.Div(level.upper(), className="text-muted small fw-semibold"),
+                html.H4(f"{count}", className="fw-bold my-1",
+                        style={"color": ANOMALY_COLORS.get(level, PALETTE["dark"])}),
+                html.Div(f"{share:.0f}% of department-days", className="text-secondary small"),
+            ]), className="shadow-sm border-0 h-100",
+                style={"borderTop": f"4px solid {ANOMALY_COLORS.get(level, PALETTE['dark'])}"}),
+            md=2, width=12))
+    columns.append(dbc.Col(
+        dbc.Card(dbc.CardBody([
+            html.Div("BASELINE USED", className="text-muted small fw-semibold"),
+            html.H6("archive window" if basis == "historical_window" else "recent window",
+                    className="fw-bold my-1"),
+            html.Div("Multi-year baseline for the same calendar window."
+                     if basis == "historical_window"
+                     else "Median of the days present in the lake, because no archive baseline "
+                          "exists for this window yet.",
+                     className="text-secondary small"),
+        ]), className="shadow-sm border-0 h-100", style={"borderTop": f"4px solid {PALETTE['purple']}"}),
+        md=2, width=12))
+
+    band_rows = []
+    if governance_df is not None and not governance_df.empty:
+        bands = governance_df[governance_df["kpi_name"] == "indicator_band_upper_ratio"]
+        for _, row in bands.sort_values("kpi_value").iterrows():
+            upper = float(row["kpi_value"])
+            band_rows.append(html.Tr([
+                html.Td(str(row["dimension"])),
+                html.Td("open ended" if upper >= 999.0 else f"<= {upper:.2f}"),
+            ]))
+
+    band_table = dbc.Table(
+        [html.Thead(html.Tr([html.Th("Level"), html.Th("Upper bound of observed / expected")]))]
+        + [html.Tbody(band_rows or [html.Tr([html.Td("not published in this Gold run"), html.Td("-")])])],
+        bordered=False, hover=True, responsive=True, size="sm", className="mb-0",
+    )
+
+    return [
+        html.H5("Wildfire Activity Indicator", className="fw-bold mb-1"),
+        html.P("One value per department and day, from observed against expected detections.",
+               className="text-muted small mb-3"),
+        dbc.Row(columns, className="g-3 mb-3"),
+        dbc.Row([
+            dbc.Col(dbc.Card(dbc.CardBody([
+                html.Div("RULE", className="text-muted small fw-semibold mb-2"),
+                html.Code("expected = baseline x weather_factor", className="small"),
+                html.Div("level = band of observed / expected", className="small text-muted mt-1"),
+                band_table,
+            ]), className="shadow-sm border-0 h-100"), md=6),
+            dbc.Col(dbc.Card(dbc.CardBody([
+                html.Div("LIMITATIONS", className="text-muted small fw-semibold mb-2"),
+                html.Ul([html.Li(item, className="small text-muted") for item in INDICATOR_LIMITATIONS],
+                        className="mb-0 ps-3"),
+            ]), className="shadow-sm border-0 h-100",
+                style={"borderLeft": f"5px solid {PALETTE['orange']}"}), md=6),
+        ], className="g-3"),
+    ]
+
+
 def create_app() -> Dash:
     app = Dash(
         __name__,
@@ -408,6 +620,24 @@ def create_app() -> Dash:
             dbc.Row(
                 [
                     dbc.Col(
+                        dbc.Card(dbc.CardBody(dcc.Graph(id="story-map-chart", config={"displayModeBar": True})), className="shadow-sm border-0"),
+                        lg=12,
+                    ),
+                ],
+                className="g-3 mb-3",
+            ),
+            dbc.Row(
+                [
+                    dbc.Col(
+                        dbc.Card(dbc.CardBody(dcc.Graph(id="story-baseline-chart", config={"displayModeBar": True})), className="shadow-sm border-0"),
+                        lg=12,
+                    ),
+                ],
+                className="g-3 mb-3",
+            ),
+            dbc.Row(
+                [
+                    dbc.Col(
                         dbc.Card(dbc.CardBody(dcc.Graph(id="story-donut-chart", config={"displayModeBar": True})), className="shadow-sm border-0"),
                         lg=5,
                     ),
@@ -438,7 +668,11 @@ def create_app() -> Dash:
                         lg=12,
                     ),
                 ],
-                className="g-3 mb-4",
+                className="g-3 mb-3",
+            ),
+            dbc.Card(
+                dbc.CardBody(html.Div(id="story-indicator-container")),
+                className="shadow-sm border-0 mb-4",
             ),
         ],
         fluid=True,
@@ -454,6 +688,9 @@ def create_app() -> Dash:
         Output("story-trend-chart", "figure"),
         Output("story-source-chart", "figure"),
         Output("story-weather-chart", "figure"),
+        Output("story-map-chart", "figure"),
+        Output("story-baseline-chart", "figure"),
+        Output("story-indicator-container", "children"),
         Input("story-date-filter", "value"),
         Input("story-dept-filter", "value"),
         Input("story-sev-filter", "value"),
@@ -526,6 +763,25 @@ def create_app() -> Dash:
             refresh_btn_id="story-refresh-btn",
         )
 
+        # The map and the historical panel read their own Gold datasets. Both are
+        # optional: a lake that has not been re-run since they were added falls back to
+        # an explicit placeholder instead of failing the whole dashboard.
+        events_df, _ = load_gold_or_none("events")
+        baseline_df, _ = load_gold_or_none("baseline")
+        governance_df, _ = load_gold_or_none("governance")
+
+        if events_df is not None and not events_df.empty:
+            events_df = events_df.copy()
+            events_df["metric_date"] = events_df["metric_date"].astype(str)
+            if selected_dates:
+                events_df = events_df[events_df["metric_date"].isin(selected_dates)]
+            if selected_depts:
+                events_df = events_df[events_df["region_name"].isin(selected_depts)]
+
+        basis = "recent_window"
+        if "indicator_basis" in filtered.columns and not filtered.empty:
+            basis = str(filtered["indicator_basis"].iloc[0])
+
         return (
             header,
             _build_narrative_summary(filtered),
@@ -535,6 +791,9 @@ def create_app() -> Dash:
             _build_temporal_trend_fig(filtered),
             _build_source_comparison_fig(filtered),
             _build_weather_drivers_fig(filtered),
+            _build_events_map(filtered, events_df, load_region_geojson()),
+            _build_baseline_fig(baseline_df),
+            _build_indicator_panel(filtered, governance_df, basis),
         )
 
     return app
@@ -542,4 +801,5 @@ def create_app() -> Dash:
 
 if __name__ == "__main__":
     app = create_app()
-    app.run(host="127.0.0.1", port=8051, debug=False)
+    app.run(host=os.getenv("STORYTELLING_HOST", "127.0.0.1"),
+            port=int(os.getenv("STORYTELLING_PORT", "8051")), debug=False)

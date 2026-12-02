@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="56" y="46" width="40" height="4" fill="#0072B2"/>
+  <text x="108" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">14 · HONESTY</text>
+  <text x="56" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1F2937">What it does, and what it does not</text>
+
+  <rect x="56" y="140" width="404" height="330" rx="8" fill="#E7F4EF"/>
+  <rect x="56" y="140" width="404" height="5" rx="2" fill="#009E73"/>
+  <text x="84" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1F2937">Delivered</text>
+  <text x="84" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">Provenance down to the source line</text>
+  <text x="84" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">Idempotent ingestion with a recovery policy</text>
+  <text x="84" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">Quarantine with a reason for every rejection</text>
+  <text x="84" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">An indicator in configuration, with its limits</text>
+  <text x="84" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">Two dashboards that read only the Gold layer</text>
+  <text x="84" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">A validation that the product reproduces</text>
+
+  <rect x="500" y="140" width="404" height="330" rx="8" fill="#FDF1E3"/>
+  <rect x="500" y="140" width="404" height="5" rx="2" fill="#D55E00"/>
+  <text x="528" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1F2937">Not delivered</text>
+  <text x="528" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">The PostGIS schema is a specification, not a</text>
+  <text x="528" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">populated warehouse</text>
+  <text x="528" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">No multi-year reload was run end to end here</text>
+  <text x="528" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">Event grouping is a heuristic that has never</text>
+  <text x="528" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">been scored against labelled fires</text>
+  <text x="528" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">The weather term is a covariate, not a model</text>
+  <text x="528" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">Live panels show three days, not a trend</text>
+
+  <rect x="56" y="486" width="848" height="26" rx="4" fill="#F4F6F9"/>
+  <text x="72" y="504" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">A system evaluated on what it claims is worth more than one evaluated on what it hides.</text>
+
+  <rect x="56" y="522" width="848" height="1" fill="#D8DEE6"/>
+  <text x="904" y="536" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">15 / 16</text>
+</svg>

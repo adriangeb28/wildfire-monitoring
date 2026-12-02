@@ -1,0 +1,95 @@
+{
+  "window": "Jan 1-31",
+  "sensor": "VIIRS_NOAA20",
+  "observed_year": 2024,
+  "baseline_years": 5,
+  "regions": 32,
+  "observed_total": 25335.0,
+  "baseline_total": 19222.2,
+  "national_ratio": 1.318,
+  "level_counts": {
+    "Low": 1,
+    "Extreme": 18,
+    "Normal": 8,
+    "Elevated": 4,
+    "Very low": 1
+  },
+  "percentile_agreement": {
+    "agree": 30,
+    "compared": 30
+  },
+  "top_ratios": [
+    {
+      "region_id": "CO-HUI",
+      "region_name": "Huila",
+      "observed_detections": 206.0,
+      "baseline_mean": 54.2,
+      "anomaly_ratio": 3.305,
+      "anomaly_percentile": 100.0,
+      "indicator_level": "Extreme"
+    },
+    {
+      "region_id": "CO-DC",
+      "region_name": "Bogota Capital District",
+      "observed_detections": 31.0,
+      "baseline_mean": 10.2,
+      "anomaly_ratio": 9.5006,
+      "anomaly_percentile": 100.0,
+      "indicator_level": "Extreme"
+    },
+    {
+      "region_id": "CO-NAR",
+      "region_name": "Nariño",
+      "observed_detections": 24.0,
+      "baseline_mean": 8.0,
+      "anomaly_ratio": 24.0,
+      "anomaly_percentile": 100.0,
+      "indicator_level": "Extreme"
+    },
+    {
+      "region_id": "CO-CUN",
+      "region_name": "Cundinamarca",
+      "observed_detections": 262.0,
+      "baseline_mean": 100.6,
+      "anomaly_ratio": 5.3194,
+      "anomaly_percentile": 100.0,
+      "indicator_level": "Extreme"
+    },
+    {
+      "region_id": "CO-BOY",
+      "region_name": "Boyacá",
+      "observed_detections": 420.0,
+      "baseline_mean": 166.4,
+      "anomaly_ratio": 4.9512,
+      "anomaly_percentile": 100.0,
+      "indicator_level": "Extreme"
+    },
+    {
+      "region_id": "CO-CAL",
+      "region_name": "Caldas",
+      "observed_detections": 49.0,
+      "baseline_mean": 21.8,
+      "anomaly_ratio": 3.7209,
+      "anomaly_percentile": 100.0,
+      "indicator_level": "Extreme"
+    },
+    {
+      "region_id": "CO-GUA",
+      "region_name": "Guainía",
+      "observed_detections": 262.0,
+      "baseline_mean": 117.8,
+      "anomaly_ratio": 2.6873,
+      "anomaly_percentile": 100.0,
+      "indicator_level": "Extreme"
+    },
+    {
+      "region_id": "CO-TOL",
+      "region_name": "Tolima",
+      "observed_detections": 319.0,
+      "baseline_mean": 149.4,
+      "anomaly_ratio": 1.7069,
+      "anomaly_percentile": 100.0,
+      "indicator_level": "Extreme"
+    }
+  ]
+}

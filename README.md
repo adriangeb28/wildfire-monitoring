@@ -9,6 +9,7 @@ Team 3 · Repository: https://github.com/adriangeb28/wildfire-monitoring
 | Workshop 2: Docker stack, Bronze ingestion DAG, Silver processing DAG | delivered ([`workshop_2/`](workshop_2/)) |
 | Workshop 3: Gold layer (PySpark), event grouping, governance KPIs & Airflow DAG | delivered ([`workshop_3/`](workshop_3/)) |
 | Workshop 4: Interactive Plotly Dash applications (Governance & Storytelling) | delivered ([`workshop_4/`](workshop_4/)) |
+| Final delivery: IEEE paper, poster, integrated report, slides | delivered ([`final/`](final/)) |
 
 | Student | Code |
 |---|---|
@@ -80,6 +81,30 @@ gold_processing DAG (PySpark 3.5) ──► datalake_gold/governance_*.parquet  
   - **Regional Wildfire Storytelling Dashboard (`http://localhost:8051`):** Functional interface with
     interactive date, department, and severity filters, narrative insights, and meteorological driver charts.
 
+## Final delivery
+
+The five artifacts of the final submission live in [`final/`](final/), with an index
+in [`final/README.md`](final/README.md) and a point-by-point mapping to the 100-point
+rubric in [`final/checklist.md`](final/checklist.md).
+
+| Artifact | File |
+|---|---|
+| IEEE paper (5 pp, IEEEtran) | [`final/paper/paper.pdf`](final/paper/paper.pdf) |
+| Poster (100 × 150 cm) | [`final/poster/poster.pdf`](final/poster/poster.pdf), editable source [`final/poster.univer`](final/poster.univer) |
+| Integrated technical report (25 pp) | [`final/report/report.pdf`](final/report/report.pdf) |
+| Presentation slides (16) | [`final/slides/slides.pdf`](final/slides/slides.pdf), editable source [`final/slides.univer`](final/slides.univer) |
+
+This delivery also added, beyond the workshops: a parameterised indicator in
+[`config/indicator.yaml`](config/indicator.yaml) with its definition in
+[`src/pipeline/indicator.py`](src/pipeline/indicator.py); a historical baseline as a
+reference layer ([`reference/calendar_baseline.csv`](reference/calendar_baseline.csv),
+built by [`tools/build_calendar_baseline.py`](tools/build_calendar_baseline.py) and
+cross-checked by [`tools/validate_baseline_reference.py`](tools/validate_baseline_reference.py));
+two more Gold datasets (`events_*`, `baseline_*`); four new dashboard panels (map,
+historical-versus-current, indicator definition, data health); the data dictionary in
+[`docs/data_dictionary.md`](docs/data_dictionary.md); and the fix for a cleanup
+routine that used to delete committed Silver samples on a fresh clone.
+
 ## Running it
 
 ### With Docker & Local Dashboards (the workshop setup)
@@ -140,6 +165,7 @@ sql/schema.sql          canonical database schema (loaded into warehouse-db)
 tests/, tests/fixtures/     pytest suite and recorded responses
 notebooks/                  01 source profiling (W1), 02 Silver DQ (W2/W3), 03 Gold preview (W3)
 workshop_1/ .. workshop_4/  deliverables, reports, and visual documentation per workshop
+final/                      the five final artifacts, their LaTeX/SVG sources and the checklist
 ```
 
 Credentials come from environment variables or from `.env`. Never commit `.env`; see

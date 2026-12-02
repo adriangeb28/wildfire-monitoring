@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -10,6 +11,27 @@ from dash import html
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 GOLD_DIR = Path(os.getenv("DATALAKE_GOLD", ROOT_DIR / "datalake_gold"))
+REFERENCE_DIR = Path(os.getenv("REFERENCE_DIR", ROOT_DIR / "reference"))
+
+#: Level order used by the map colouring and by the indicator panel.
+SEVERITY_ORDER = ["Very low", "Low", "Normal", "Elevated", "Extreme"]
+
+
+def load_region_geojson() -> dict | None:
+    """The administrative boundaries, or `None` when the reference file is absent.
+
+    This is a reference layer, not data: the dashboard contract is that *data* comes
+    only from the Gold Parquet files, and the polygons are the same kind of artefact as
+    the region centroids the pipeline already reads. The map degrades to bare markers
+    when the file is missing rather than failing.
+    """
+    path = REFERENCE_DIR / "regions_col_adm1.geojson"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
 
 PROJECT_TITLE = "Colombia Wildfire Monitoring Lakehouse"
 TOPIC_ANGLE = "Near-Real-Time Thermal Anomalies (NASA FIRMS VIIRS) & Meteorological Drivers (Open-Meteo)"
@@ -39,14 +61,48 @@ ANOMALY_COLORS = {
 
 
 def load_latest_gold(prefix: str) -> tuple[pd.DataFrame, str]:
-    """Load the most recent Gold Parquet file matching <prefix>_*.parquet."""
+    """Load the most recent Gold Parquet file matching <prefix>_*.parquet.
+
+    Returns an empty frame instead of raising when a dataset has never been produced,
+    so a panel whose dataset is missing renders an explicit "not available" state
+    instead of taking the whole dashboard down. `baseline_*` and `events_*` are newer
+    than the rest of the pipeline and a repository that has not re-run Gold yet will
+    legitimately not have them.
+    """
     files = sorted(GOLD_DIR.glob(f"{prefix}_*.parquet"))
     if not files:
-        raise FileNotFoundError(
-            f"No Gold Parquet files found matching '{prefix}_*.parquet' in {GOLD_DIR}"
-        )
+        return pd.DataFrame(), f"no {prefix}_*.parquet in {GOLD_DIR.name}/"
     latest = files[-1]
     return pd.read_parquet(latest), latest.name
+
+
+def load_gold_or_none(prefix: str) -> tuple[pd.DataFrame | None, str]:
+    """Like `load_latest_gold`, but `None` when the dataset is absent.
+
+    Used by the panels added for the final delivery, so they can distinguish "no file
+    yet" (show the build command) from "file present but empty" (show an empty chart).
+    """
+    files = sorted(GOLD_DIR.glob(f"{prefix}_*.parquet"))
+    if not files:
+        return None, f"no {prefix}_*.parquet"
+    latest = files[-1]
+    return pd.read_parquet(latest), latest.name
+
+
+def missing_dataset_card(title: str, detail: str) -> dbc.Card:
+    """A panel placeholder that tells the reader how to produce the missing dataset."""
+    return dbc.Card(
+        dbc.CardBody(
+            [
+                html.H5(title, className="fw-bold mb-1"),
+                html.P(detail, className="text-muted small mb-1"),
+                html.Code("python -c \"from pipeline.gold import run_gold_pipeline as r; print(r())\"",
+                          className="small"),
+            ]
+        ),
+        className="shadow-sm border-0 mb-3",
+        style={"borderLeft": f"5px solid {PALETTE['orange']}"},
+    )
 
 
 def build_header(

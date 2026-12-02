@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="56" y="46" width="40" height="4" fill="#0072B2"/>
+  <text x="108" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">06 · IDEMPOTENCY</text>
+  <text x="56" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1F2937">Write, commit, then advance the watermark</text>
+
+  <rect x="56" y="146" width="264" height="176" rx="8" fill="#F4F6F9"/>
+  <text x="80" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#0072B2">1</text>
+  <text x="80" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Write the Parquet</text>
+  <text x="80" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">Temporary name, then rename.</text>
+  <text x="80" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">A half file never looks complete.</text>
+
+  <rect x="348" y="146" width="264" height="176" rx="8" fill="#F4F6F9"/>
+  <text x="372" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#E69F00">2</text>
+  <text x="372" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Commit the registry</text>
+  <text x="372" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">One transaction: files, record keys,</text>
+  <text x="372" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">content hashes.</text>
+
+  <rect x="640" y="146" width="264" height="176" rx="8" fill="#F4F6F9"/>
+  <text x="664" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#009E73">3</text>
+  <text x="664" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Advance the watermark</text>
+  <text x="664" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">Only after step 2 returns.</text>
+  <text x="664" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#6C757D">The state never runs ahead of the data.</text>
+
+  <rect x="56" y="348" width="848" height="104" rx="6" fill="#E7F4EF"/>
+  <text x="76" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2937">What this buys, and what it cost us</text>
+  <text x="76" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">A repeated poll writes nothing and marks nothing revised. The committed manifest shows it: the second Silver run over the same files is skipped.</text>
+  <text x="76" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">It also bit us. The registry is a git-ignored file, and a cleanup routine treated “not in the registry” as “orphan”, which deleted the repository’s own</text>
+  <text x="76" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">committed samples on a fresh clone. A file is now only an orphan if it is newer than the last commit, or unreadable. Two tests pin that.</text>
+
+  <rect x="56" y="478" width="848" height="1" fill="#D8DEE6"/>
+  <text x="904" y="516" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">7 / 16</text>
+</svg>

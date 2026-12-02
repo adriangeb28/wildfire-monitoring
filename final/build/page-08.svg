@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="56" y="46" width="40" height="4" fill="#0072B2"/>
+  <text x="108" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">07 · QUALITY CONTROL</text>
+  <text x="56" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1F2937">Nothing imputed, every rejection reasoned</text>
+
+  <rect x="56" y="140" width="272" height="212" rx="8" fill="#F4F6F9"/>
+  <text x="80" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#D55E00">Required fields</text>
+  <text x="80" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">Position, time, sensor or FRP</text>
+  <text x="80" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">missing → the row goes to</text>
+  <text x="80" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">quarantine with a reason.</text>
+  <text x="80" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">Imputing a position would</text>
+  <text x="80" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">invent a detection.</text>
+
+  <rect x="344" y="140" width="272" height="212" rx="8" fill="#F4F6F9"/>
+  <text x="368" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#E69F00">Optional fields</text>
+  <text x="368" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">Brightness outside 200–400 K</text>
+  <text x="368" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">becomes null and keeps a flag;</text>
+  <text x="368" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">a missing code becomes unknown.</text>
+  <text x="368" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">The record survives.</text>
+
+  <rect x="632" y="140" width="272" height="212" rx="8" fill="#F4F6F9"/>
+  <text x="656" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0072B2">Outliers</text>
+  <text x="656" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">IQR fence on log₁₀(FRP) per</text>
+  <text x="656" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2937">satellite: flagged, never deleted.</text>
+  <text x="656" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">The 196 MW maximum is a real</text>
+  <text x="656" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">fire seen three times. Removing it</text>
+  <text x="656" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">would delete what the user wants.</text>
+
+  <rect x="56" y="380" width="404" height="76" rx="6" fill="#FDF1E3"/>
+  <text x="76" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#D55E00">5 310</text>
+  <text x="76" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">records quarantined, every one outside Colombia</text>
+
+  <rect x="484" y="380" width="420" height="76" rx="6" fill="#E7F4EF"/>
+  <text x="504" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#009E73">976</text>
+  <text x="504" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">valid detections retained, each traceable to its raw file and line</text>
+
+  <rect x="56" y="480" width="848" height="1" fill="#D8DEE6"/>
+  <text x="904" y="516" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">8 / 16</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="56" y="46" width="40" height="4" fill="#0072B2"/>
+  <text x="108" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">13 · TESTS</text>
+  <text x="56" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1F2937">47 tests, two of them because we broke it</text>
+
+  <rect x="56" y="140" width="848" height="30" fill="#1F2937"/>
+  <text x="72" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">GROUP</text>
+  <text x="520" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">n</text>
+  <text x="576" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">WHAT IS PINNED</text>
+
+  <text x="72" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">Landing envelopes</text>
+  <text x="520" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">4</text>
+  <text x="576" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">schema check, SHA-256 round trip, tamper detection</text>
+  <rect x="56" y="202" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">Fire preprocessing</text>
+  <text x="520" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">7</text>
+  <text x="576" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">time padding, quarantine reasons, 196 MW survives</text>
+  <rect x="56" y="238" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">Weather preprocessing</text>
+  <text x="520" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">3</text>
+  <text x="576" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">gaps interpolated only when short; schema enforced</text>
+  <rect x="56" y="274" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">Idempotency and lineage</text>
+  <text x="520" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">5</text>
+  <text x="576" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">re-run writes nothing; revisions are kept</text>
+  <rect x="56" y="310" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#D55E00">Orphan safety</text>
+  <text x="520" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#D55E00">2</text>
+  <text x="576" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#D55E00">a clean registry must not delete committed samples</text>
+  <rect x="56" y="346" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">Indicator definition</text>
+  <text x="520" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">15</text>
+  <text x="576" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">band edges, monotonicity, percentile gating, fallback</text>
+  <rect x="56" y="382" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">Historical baseline</text>
+  <text x="520" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">11</text>
+  <text x="576" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">observation split from baseline years, percentile</text>
+  <rect x="56" y="418" width="848" height="1" fill="#D8DEE6"/>
+
+  <text x="72" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2937">Total</text>
+  <text x="520" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#009E73">47</text>
+  <text x="576" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#009E73">26 of them run with the standard library alone</text>
+
+  <rect x="56" y="470" width="848" height="42" rx="6" fill="#E7F4EF"/>
+  <text x="76" y="496" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2937">The pipeline tests replay recorded responses, so the suite makes no live call and can run offline in the container.</text>
+
+  <rect x="56" y="522" width="848" height="1" fill="#D8DEE6"/>
+  <text x="904" y="536" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">14 / 16</text>
+</svg>

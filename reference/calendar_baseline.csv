@@ -1,0 +1,193 @@
+region_id,region_name,window_label,sensor,year,detections,precip_mm,vpd_max_c,temp_max_c,window_days,source
+CO-AMA,Amazonas,Jan 1-31,VIIRS_NOAA20,2019,3,,,,31,firms_archive
+CO-AMA,Amazonas,Jan 1-31,VIIRS_NOAA20,2020,74,,,,31,firms_archive
+CO-AMA,Amazonas,Jan 1-31,VIIRS_NOAA20,2021,11,,,,31,firms_archive
+CO-AMA,Amazonas,Jan 1-31,VIIRS_NOAA20,2022,86,,,,31,firms_archive
+CO-AMA,Amazonas,Jan 1-31,VIIRS_NOAA20,2023,16,,,,31,firms_archive
+CO-AMA,Amazonas,Jan 1-31,VIIRS_NOAA20,2024,11,466.2,1.4193548387096775,30.82903225806452,31,firms_archive
+CO-ANT,Antioquia,Jan 1-31,VIIRS_NOAA20,2019,368,,,,31,firms_archive
+CO-ANT,Antioquia,Jan 1-31,VIIRS_NOAA20,2020,345,,,,31,firms_archive
+CO-ANT,Antioquia,Jan 1-31,VIIRS_NOAA20,2021,198,,,,31,firms_archive
+CO-ANT,Antioquia,Jan 1-31,VIIRS_NOAA20,2022,189,,,,31,firms_archive
+CO-ANT,Antioquia,Jan 1-31,VIIRS_NOAA20,2023,264,,,,31,firms_archive
+CO-ANT,Antioquia,Jan 1-31,VIIRS_NOAA20,2024,415,81.2,1.5212903225806451,28.212903225806453,31,firms_archive
+CO-ARA,Arauca,Jan 1-31,VIIRS_NOAA20,2019,529,,,,31,firms_archive
+CO-ARA,Arauca,Jan 1-31,VIIRS_NOAA20,2020,620,,,,31,firms_archive
+CO-ARA,Arauca,Jan 1-31,VIIRS_NOAA20,2021,394,,,,31,firms_archive
+CO-ARA,Arauca,Jan 1-31,VIIRS_NOAA20,2022,1018,,,,31,firms_archive
+CO-ARA,Arauca,Jan 1-31,VIIRS_NOAA20,2023,418,,,,31,firms_archive
+CO-ARA,Arauca,Jan 1-31,VIIRS_NOAA20,2024,1117,1.8,3.0716129032258066,34.20645161290323,31,firms_archive
+CO-ATL,Atlántico,Jan 1-31,VIIRS_NOAA20,2019,76,,,,31,firms_archive
+CO-ATL,Atlántico,Jan 1-31,VIIRS_NOAA20,2020,47,,,,31,firms_archive
+CO-ATL,Atlántico,Jan 1-31,VIIRS_NOAA20,2021,35,,,,31,firms_archive
+CO-ATL,Atlántico,Jan 1-31,VIIRS_NOAA20,2022,48,,,,31,firms_archive
+CO-ATL,Atlántico,Jan 1-31,VIIRS_NOAA20,2023,59,,,,31,firms_archive
+CO-ATL,Atlántico,Jan 1-31,VIIRS_NOAA20,2024,86,0.4,2.4583870967741936,33.432258064516134,31,firms_archive
+CO-BOL,Bolívar,Jan 1-31,VIIRS_NOAA20,2019,547,,,,31,firms_archive
+CO-BOL,Bolívar,Jan 1-31,VIIRS_NOAA20,2020,612,,,,31,firms_archive
+CO-BOL,Bolívar,Jan 1-31,VIIRS_NOAA20,2021,231,,,,31,firms_archive
+CO-BOL,Bolívar,Jan 1-31,VIIRS_NOAA20,2022,224,,,,31,firms_archive
+CO-BOL,Bolívar,Jan 1-31,VIIRS_NOAA20,2023,255,,,,31,firms_archive
+CO-BOL,Bolívar,Jan 1-31,VIIRS_NOAA20,2024,630,10.200000000000001,2.7206451612903226,34.987096774193546,31,firms_archive
+CO-BOY,Boyacá,Jan 1-31,VIIRS_NOAA20,2019,140,,,,31,firms_archive
+CO-BOY,Boyacá,Jan 1-31,VIIRS_NOAA20,2020,128,,,,31,firms_archive
+CO-BOY,Boyacá,Jan 1-31,VIIRS_NOAA20,2021,230,,,,31,firms_archive
+CO-BOY,Boyacá,Jan 1-31,VIIRS_NOAA20,2022,190,,,,31,firms_archive
+CO-BOY,Boyacá,Jan 1-31,VIIRS_NOAA20,2023,144,,,,31,firms_archive
+CO-BOY,Boyacá,Jan 1-31,VIIRS_NOAA20,2024,420,14.4,0.9293548387096774,15.600000000000001,31,firms_archive
+CO-CAL,Caldas,Jan 1-31,VIIRS_NOAA20,2019,35,,,,31,firms_archive
+CO-CAL,Caldas,Jan 1-31,VIIRS_NOAA20,2020,30,,,,31,firms_archive
+CO-CAL,Caldas,Jan 1-31,VIIRS_NOAA20,2021,10,,,,31,firms_archive
+CO-CAL,Caldas,Jan 1-31,VIIRS_NOAA20,2022,13,,,,31,firms_archive
+CO-CAL,Caldas,Jan 1-31,VIIRS_NOAA20,2023,21,,,,31,firms_archive
+CO-CAL,Caldas,Jan 1-31,VIIRS_NOAA20,2024,49,14.8,1.2319354838709677,18.529032258064515,31,firms_archive
+CO-CAQ,Caquetá,Jan 1-31,VIIRS_NOAA20,2019,437,,,,31,firms_archive
+CO-CAQ,Caquetá,Jan 1-31,VIIRS_NOAA20,2020,1446,,,,31,firms_archive
+CO-CAQ,Caquetá,Jan 1-31,VIIRS_NOAA20,2021,446,,,,31,firms_archive
+CO-CAQ,Caquetá,Jan 1-31,VIIRS_NOAA20,2022,9151,,,,31,firms_archive
+CO-CAQ,Caquetá,Jan 1-31,VIIRS_NOAA20,2023,1158,,,,31,firms_archive
+CO-CAQ,Caquetá,Jan 1-31,VIIRS_NOAA20,2024,1258,84.2,2.007741935483871,32.29677419354839,31,firms_archive
+CO-CAS,Casanare,Jan 1-31,VIIRS_NOAA20,2019,1540,,,,31,firms_archive
+CO-CAS,Casanare,Jan 1-31,VIIRS_NOAA20,2020,1430,,,,31,firms_archive
+CO-CAS,Casanare,Jan 1-31,VIIRS_NOAA20,2021,971,,,,31,firms_archive
+CO-CAS,Casanare,Jan 1-31,VIIRS_NOAA20,2022,1528,,,,31,firms_archive
+CO-CAS,Casanare,Jan 1-31,VIIRS_NOAA20,2023,1184,,,,31,firms_archive
+CO-CAS,Casanare,Jan 1-31,VIIRS_NOAA20,2024,2280,0.4,3.581935483870968,35.461290322580645,31,firms_archive
+CO-CAU,Cauca,Jan 1-31,VIIRS_NOAA20,2019,98,,,,31,firms_archive
+CO-CAU,Cauca,Jan 1-31,VIIRS_NOAA20,2020,111,,,,31,firms_archive
+CO-CAU,Cauca,Jan 1-31,VIIRS_NOAA20,2021,44,,,,31,firms_archive
+CO-CAU,Cauca,Jan 1-31,VIIRS_NOAA20,2022,74,,,,31,firms_archive
+CO-CAU,Cauca,Jan 1-31,VIIRS_NOAA20,2023,69,,,,31,firms_archive
+CO-CAU,Cauca,Jan 1-31,VIIRS_NOAA20,2024,142,1026.8,1.2448387096774192,27.677419354838708,31,firms_archive
+CO-CES,Cesar,Jan 1-31,VIIRS_NOAA20,2019,804,,,,31,firms_archive
+CO-CES,Cesar,Jan 1-31,VIIRS_NOAA20,2020,584,,,,31,firms_archive
+CO-CES,Cesar,Jan 1-31,VIIRS_NOAA20,2021,510,,,,31,firms_archive
+CO-CES,Cesar,Jan 1-31,VIIRS_NOAA20,2022,355,,,,31,firms_archive
+CO-CES,Cesar,Jan 1-31,VIIRS_NOAA20,2023,413,,,,31,firms_archive
+CO-CES,Cesar,Jan 1-31,VIIRS_NOAA20,2024,927,3.2,3.5461290322580648,36.68064516129032,31,firms_archive
+CO-CHO,Chocó,Jan 1-31,VIIRS_NOAA20,2019,15,,,,31,firms_archive
+CO-CHO,Chocó,Jan 1-31,VIIRS_NOAA20,2020,3,,,,31,firms_archive
+CO-CHO,Chocó,Jan 1-31,VIIRS_NOAA20,2021,2,,,,31,firms_archive
+CO-CHO,Chocó,Jan 1-31,VIIRS_NOAA20,2022,7,,,,31,firms_archive
+CO-CHO,Chocó,Jan 1-31,VIIRS_NOAA20,2023,9,,,,31,firms_archive
+CO-CHO,Chocó,Jan 1-31,VIIRS_NOAA20,2024,10,369.40000000000003,1.7332258064516128,32.40967741935484,31,firms_archive
+CO-COR,Córdoba,Jan 1-31,VIIRS_NOAA20,2019,73,,,,31,firms_archive
+CO-COR,Córdoba,Jan 1-31,VIIRS_NOAA20,2020,62,,,,31,firms_archive
+CO-COR,Córdoba,Jan 1-31,VIIRS_NOAA20,2021,27,,,,31,firms_archive
+CO-COR,Córdoba,Jan 1-31,VIIRS_NOAA20,2022,34,,,,31,firms_archive
+CO-COR,Córdoba,Jan 1-31,VIIRS_NOAA20,2023,36,,,,31,firms_archive
+CO-COR,Córdoba,Jan 1-31,VIIRS_NOAA20,2024,40,8.0,3.4909677419354836,36.119354838709675,31,firms_archive
+CO-CUN,Cundinamarca,Jan 1-31,VIIRS_NOAA20,2019,94,,,,31,firms_archive
+CO-CUN,Cundinamarca,Jan 1-31,VIIRS_NOAA20,2020,104,,,,31,firms_archive
+CO-CUN,Cundinamarca,Jan 1-31,VIIRS_NOAA20,2021,153,,,,31,firms_archive
+CO-CUN,Cundinamarca,Jan 1-31,VIIRS_NOAA20,2022,96,,,,31,firms_archive
+CO-CUN,Cundinamarca,Jan 1-31,VIIRS_NOAA20,2023,56,,,,31,firms_archive
+CO-CUN,Cundinamarca,Jan 1-31,VIIRS_NOAA20,2024,262,75.8,1.0219354838709678,20.41290322580645,31,firms_archive
+CO-DC,Bogota Capital District,Jan 1-31,VIIRS_NOAA20,2019,15,,,,31,firms_archive
+CO-DC,Bogota Capital District,Jan 1-31,VIIRS_NOAA20,2020,5,,,,31,firms_archive
+CO-DC,Bogota Capital District,Jan 1-31,VIIRS_NOAA20,2021,15,,,,31,firms_archive
+CO-DC,Bogota Capital District,Jan 1-31,VIIRS_NOAA20,2022,10,,,,31,firms_archive
+CO-DC,Bogota Capital District,Jan 1-31,VIIRS_NOAA20,2023,6,,,,31,firms_archive
+CO-DC,Bogota Capital District,Jan 1-31,VIIRS_NOAA20,2024,31,90.0,0.8332258064516128,14.158064516129032,31,firms_archive
+CO-GUA,Guainía,Jan 1-31,VIIRS_NOAA20,2019,48,,,,31,firms_archive
+CO-GUA,Guainía,Jan 1-31,VIIRS_NOAA20,2020,204,,,,31,firms_archive
+CO-GUA,Guainía,Jan 1-31,VIIRS_NOAA20,2021,53,,,,31,firms_archive
+CO-GUA,Guainía,Jan 1-31,VIIRS_NOAA20,2022,136,,,,31,firms_archive
+CO-GUA,Guainía,Jan 1-31,VIIRS_NOAA20,2023,148,,,,31,firms_archive
+CO-GUA,Guainía,Jan 1-31,VIIRS_NOAA20,2024,262,62.4,2.2687096774193547,32.50322580645162,31,firms_archive
+CO-GUV,Guaviare,Jan 1-31,VIIRS_NOAA20,2019,291,,,,31,firms_archive
+CO-GUV,Guaviare,Jan 1-31,VIIRS_NOAA20,2020,255,,,,31,firms_archive
+CO-GUV,Guaviare,Jan 1-31,VIIRS_NOAA20,2021,196,,,,31,firms_archive
+CO-GUV,Guaviare,Jan 1-31,VIIRS_NOAA20,2022,4241,,,,31,firms_archive
+CO-GUV,Guaviare,Jan 1-31,VIIRS_NOAA20,2023,339,,,,31,firms_archive
+CO-GUV,Guaviare,Jan 1-31,VIIRS_NOAA20,2024,540,34.0,2.1683870967741936,32.57096774193548,31,firms_archive
+CO-HUI,Huila,Jan 1-31,VIIRS_NOAA20,2019,54,,,,31,firms_archive
+CO-HUI,Huila,Jan 1-31,VIIRS_NOAA20,2020,73,,,,31,firms_archive
+CO-HUI,Huila,Jan 1-31,VIIRS_NOAA20,2021,34,,,,31,firms_archive
+CO-HUI,Huila,Jan 1-31,VIIRS_NOAA20,2022,40,,,,31,firms_archive
+CO-HUI,Huila,Jan 1-31,VIIRS_NOAA20,2023,70,,,,31,firms_archive
+CO-HUI,Huila,Jan 1-31,VIIRS_NOAA20,2024,206,6.8,2.966774193548387,33.61290322580645,31,firms_archive
+CO-LAG,La Guajira,Jan 1-31,VIIRS_NOAA20,2019,610,,,,31,firms_archive
+CO-LAG,La Guajira,Jan 1-31,VIIRS_NOAA20,2020,457,,,,31,firms_archive
+CO-LAG,La Guajira,Jan 1-31,VIIRS_NOAA20,2021,400,,,,31,firms_archive
+CO-LAG,La Guajira,Jan 1-31,VIIRS_NOAA20,2022,553,,,,31,firms_archive
+CO-LAG,La Guajira,Jan 1-31,VIIRS_NOAA20,2023,287,,,,31,firms_archive
+CO-LAG,La Guajira,Jan 1-31,VIIRS_NOAA20,2024,287,14.8,2.831935483870968,33.99677419354839,31,firms_archive
+CO-MAG,Magdalena,Jan 1-31,VIIRS_NOAA20,2019,360,,,,31,firms_archive
+CO-MAG,Magdalena,Jan 1-31,VIIRS_NOAA20,2020,262,,,,31,firms_archive
+CO-MAG,Magdalena,Jan 1-31,VIIRS_NOAA20,2021,235,,,,31,firms_archive
+CO-MAG,Magdalena,Jan 1-31,VIIRS_NOAA20,2022,287,,,,31,firms_archive
+CO-MAG,Magdalena,Jan 1-31,VIIRS_NOAA20,2023,225,,,,31,firms_archive
+CO-MAG,Magdalena,Jan 1-31,VIIRS_NOAA20,2024,512,1.8,4.128387096774194,37.28709677419355,31,firms_archive
+CO-MET,Meta,Jan 1-31,VIIRS_NOAA20,2019,2967,,,,31,firms_archive
+CO-MET,Meta,Jan 1-31,VIIRS_NOAA20,2020,3096,,,,31,firms_archive
+CO-MET,Meta,Jan 1-31,VIIRS_NOAA20,2021,2170,,,,31,firms_archive
+CO-MET,Meta,Jan 1-31,VIIRS_NOAA20,2022,10616,,,,31,firms_archive
+CO-MET,Meta,Jan 1-31,VIIRS_NOAA20,2023,2617,,,,31,firms_archive
+CO-MET,Meta,Jan 1-31,VIIRS_NOAA20,2024,6099,4.0,2.5996774193548386,33.41935483870968,31,firms_archive
+CO-NAR,Nariño,Jan 1-31,VIIRS_NOAA20,2019,6,,,,31,firms_archive
+CO-NAR,Nariño,Jan 1-31,VIIRS_NOAA20,2020,13,,,,31,firms_archive
+CO-NAR,Nariño,Jan 1-31,VIIRS_NOAA20,2021,4,,,,31,firms_archive
+CO-NAR,Nariño,Jan 1-31,VIIRS_NOAA20,2022,7,,,,31,firms_archive
+CO-NAR,Nariño,Jan 1-31,VIIRS_NOAA20,2023,10,,,,31,firms_archive
+CO-NAR,Nariño,Jan 1-31,VIIRS_NOAA20,2024,24,1498.4,0.7867741935483871,28.016129032258064,31,firms_archive
+CO-NSA,Norte de Santander,Jan 1-31,VIIRS_NOAA20,2019,342,,,,31,firms_archive
+CO-NSA,Norte de Santander,Jan 1-31,VIIRS_NOAA20,2020,269,,,,31,firms_archive
+CO-NSA,Norte de Santander,Jan 1-31,VIIRS_NOAA20,2021,373,,,,31,firms_archive
+CO-NSA,Norte de Santander,Jan 1-31,VIIRS_NOAA20,2022,476,,,,31,firms_archive
+CO-NSA,Norte de Santander,Jan 1-31,VIIRS_NOAA20,2023,139,,,,31,firms_archive
+CO-NSA,Norte de Santander,Jan 1-31,VIIRS_NOAA20,2024,523,9.6,3.0664516129032258,32.29032258064516,31,firms_archive
+CO-PUT,Putumayo,Jan 1-31,VIIRS_NOAA20,2019,29,,,,31,firms_archive
+CO-PUT,Putumayo,Jan 1-31,VIIRS_NOAA20,2020,459,,,,31,firms_archive
+CO-PUT,Putumayo,Jan 1-31,VIIRS_NOAA20,2021,103,,,,31,firms_archive
+CO-PUT,Putumayo,Jan 1-31,VIIRS_NOAA20,2022,950,,,,31,firms_archive
+CO-PUT,Putumayo,Jan 1-31,VIIRS_NOAA20,2023,1031,,,,31,firms_archive
+CO-PUT,Putumayo,Jan 1-31,VIIRS_NOAA20,2024,439,98.8,1.992258064516129,31.983870967741936,31,firms_archive
+CO-QUI,Quindío,Jan 1-31,VIIRS_NOAA20,2019,5,,,,31,firms_archive
+CO-QUI,Quindío,Jan 1-31,VIIRS_NOAA20,2020,5,,,,31,firms_archive
+CO-QUI,Quindío,Jan 1-31,VIIRS_NOAA20,2021,1,,,,31,firms_archive
+CO-QUI,Quindío,Jan 1-31,VIIRS_NOAA20,2022,0,,,,31,firms_archive
+CO-QUI,Quindío,Jan 1-31,VIIRS_NOAA20,2023,0,,,,31,firms_archive
+CO-QUI,Quindío,Jan 1-31,VIIRS_NOAA20,2024,2,303.2,1.5203225806451615,26.967741935483872,31,firms_archive
+CO-RIS,Risaralda,Jan 1-31,VIIRS_NOAA20,2019,10,,,,31,firms_archive
+CO-RIS,Risaralda,Jan 1-31,VIIRS_NOAA20,2020,6,,,,31,firms_archive
+CO-RIS,Risaralda,Jan 1-31,VIIRS_NOAA20,2021,0,,,,31,firms_archive
+CO-RIS,Risaralda,Jan 1-31,VIIRS_NOAA20,2022,1,,,,31,firms_archive
+CO-RIS,Risaralda,Jan 1-31,VIIRS_NOAA20,2023,2,,,,31,firms_archive
+CO-RIS,Risaralda,Jan 1-31,VIIRS_NOAA20,2024,2,224.4,0.9451612903225807,23.325806451612905,31,firms_archive
+CO-SAN,Santander,Jan 1-31,VIIRS_NOAA20,2019,159,,,,31,firms_archive
+CO-SAN,Santander,Jan 1-31,VIIRS_NOAA20,2020,189,,,,31,firms_archive
+CO-SAN,Santander,Jan 1-31,VIIRS_NOAA20,2021,164,,,,31,firms_archive
+CO-SAN,Santander,Jan 1-31,VIIRS_NOAA20,2022,128,,,,31,firms_archive
+CO-SAN,Santander,Jan 1-31,VIIRS_NOAA20,2023,149,,,,31,firms_archive
+CO-SAN,Santander,Jan 1-31,VIIRS_NOAA20,2024,296,38.2,1.4158064516129032,27.151612903225807,31,firms_archive
+CO-SUC,Sucre,Jan 1-31,VIIRS_NOAA20,2019,115,,,,31,firms_archive
+CO-SUC,Sucre,Jan 1-31,VIIRS_NOAA20,2020,102,,,,31,firms_archive
+CO-SUC,Sucre,Jan 1-31,VIIRS_NOAA20,2021,46,,,,31,firms_archive
+CO-SUC,Sucre,Jan 1-31,VIIRS_NOAA20,2022,20,,,,31,firms_archive
+CO-SUC,Sucre,Jan 1-31,VIIRS_NOAA20,2023,41,,,,31,firms_archive
+CO-SUC,Sucre,Jan 1-31,VIIRS_NOAA20,2024,68,4.6,3.6932258064516126,36.21290322580645,31,firms_archive
+CO-TOL,Tolima,Jan 1-31,VIIRS_NOAA20,2019,198,,,,31,firms_archive
+CO-TOL,Tolima,Jan 1-31,VIIRS_NOAA20,2020,208,,,,31,firms_archive
+CO-TOL,Tolima,Jan 1-31,VIIRS_NOAA20,2021,127,,,,31,firms_archive
+CO-TOL,Tolima,Jan 1-31,VIIRS_NOAA20,2022,90,,,,31,firms_archive
+CO-TOL,Tolima,Jan 1-31,VIIRS_NOAA20,2023,124,,,,31,firms_archive
+CO-TOL,Tolima,Jan 1-31,VIIRS_NOAA20,2024,319,3.6,4.019032258064517,35.83870967741935,31,firms_archive
+CO-VAC,Valle del Cauca,Jan 1-31,VIIRS_NOAA20,2019,121,,,,31,firms_archive
+CO-VAC,Valle del Cauca,Jan 1-31,VIIRS_NOAA20,2020,101,,,,31,firms_archive
+CO-VAC,Valle del Cauca,Jan 1-31,VIIRS_NOAA20,2021,45,,,,31,firms_archive
+CO-VAC,Valle del Cauca,Jan 1-31,VIIRS_NOAA20,2022,53,,,,31,firms_archive
+CO-VAC,Valle del Cauca,Jan 1-31,VIIRS_NOAA20,2023,27,,,,31,firms_archive
+CO-VAC,Valle del Cauca,Jan 1-31,VIIRS_NOAA20,2024,62,1324.8,0.7703225806451612,27.05806451612903,31,firms_archive
+CO-VAU,Vaupés,Jan 1-31,VIIRS_NOAA20,2019,8,,,,31,firms_archive
+CO-VAU,Vaupés,Jan 1-31,VIIRS_NOAA20,2020,183,,,,31,firms_archive
+CO-VAU,Vaupés,Jan 1-31,VIIRS_NOAA20,2021,23,,,,31,firms_archive
+CO-VAU,Vaupés,Jan 1-31,VIIRS_NOAA20,2022,349,,,,31,firms_archive
+CO-VAU,Vaupés,Jan 1-31,VIIRS_NOAA20,2023,67,,,,31,firms_archive
+CO-VAU,Vaupés,Jan 1-31,VIIRS_NOAA20,2024,51,193.6,1.715483870967742,31.567741935483873,31,firms_archive
+CO-VID,Vichada,Jan 1-31,VIIRS_NOAA20,2019,3949,,,,31,firms_archive
+CO-VID,Vichada,Jan 1-31,VIIRS_NOAA20,2020,6734,,,,31,firms_archive
+CO-VID,Vichada,Jan 1-31,VIIRS_NOAA20,2021,2833,,,,31,firms_archive
+CO-VID,Vichada,Jan 1-31,VIIRS_NOAA20,2022,10195,,,,31,firms_archive
+CO-VID,Vichada,Jan 1-31,VIIRS_NOAA20,2023,3215,,,,31,firms_archive
+CO-VID,Vichada,Jan 1-31,VIIRS_NOAA20,2024,7965,6.2,2.649677419354839,33.68709677419355,31,firms_archive

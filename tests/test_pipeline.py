@@ -234,6 +234,52 @@ def test_orphan_silver_file_from_a_crashed_run_is_removed(lake):
     assert orphan.name in summary["orphans_removed"] and not orphan.exists()
 
 
+def test_a_fresh_clone_does_not_lose_its_committed_silver_samples(lake):
+    """The registry is git-ignored, so a clean checkout has none of its entries.
+
+    A committed Parquet sample must survive the cleanup that runs at the start of
+    every Silver run. This is the regression test for the bug that deleted the
+    repository's own samples in an earlier workshop.
+    """
+    bronze_dir, silver_dir = lake
+    silver_dir.mkdir()
+    # A real, readable Parquet file, exactly like a committed sample.
+    committed = silver_dir / "fire_detections_20261122_034123.parquet"
+    pd.DataFrame({"event_id": ["a", "b"], "frp": [1.0, 2.0]}).to_parquet(committed, index=False)
+    assert _looks_like_parquet_safe(committed)
+    shutil.copy(N20, bronze_dir)
+
+    summary = run(bronze_dir, silver_dir, 0)      # empty registry
+
+    assert committed.exists(), "a committed Silver sample was deleted by cleanup_orphans"
+    assert committed.name not in summary["orphans_removed"]
+    assert summary["status"] == "committed"
+
+
+def test_empty_registry_and_an_unreadable_file_still_cleans_up(lake):
+    bronze_dir, silver_dir = lake
+    silver_dir.mkdir()
+    broken = silver_dir / "fire_detections_20261122_999999.parquet"
+    broken.write_bytes(b"not a parquet file")
+    shutil.copy(N20, bronze_dir)
+
+    summary = run(bronze_dir, silver_dir, 0)
+
+    assert broken.name in summary["orphans_removed"] and not broken.exists()
+
+
+def _looks_like_parquet_safe(path) -> bool:
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        return True
+    try:
+        pq.read_schema(path)
+        return True
+    except Exception:
+        return False
+
+
 def test_silver_rows_trace_back_to_bronze_files(lake):
     bronze_dir, silver_dir = lake
     for path in (N20, N21):

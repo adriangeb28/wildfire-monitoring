@@ -66,3 +66,7 @@ airflow/logs/
 datalake_silver/_state/
 **/.*.tmp
 workshop_2/report/*.pdf
+
+# ----- Final delivery: rendered page screenshots (regenerate from the SVG sources) -----
+final/build/shots/
+.venv/

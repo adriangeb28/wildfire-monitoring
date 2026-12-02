@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="56" y="46" width="40" height="4" fill="#0072B2"/>
+  <text x="108" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">02 · USER AND OBJECTIVES</text>
+  <text x="56" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1F2937">One user, one question, one dashboard</text>
+
+  <rect x="56" y="140" width="404" height="330" rx="8" fill="#F4F6F9"/>
+  <rect x="56" y="140" width="404" height="5" rx="2" fill="#0072B2"/>
+  <text x="84" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1F2937">Functional user</text>
+  <text x="84" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">A risk analyst in a departmental</text>
+  <text x="84" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">emergency-management office.</text>
+  <text x="84" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6C757D">Their day is a triage: which departments</text>
+  <text x="84" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6C757D">need attention, has it got worse, and is</text>
+  <text x="84" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6C757D">the data fresh enough to act on.</text>
+  <text x="84" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">SEVEN USER STORIES, MOSCOW PRIORITISED</text>
+  <text x="84" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">monitoring · analysis · trust</text>
+
+  <rect x="500" y="140" width="404" height="330" rx="8" fill="#F4F6F9"/>
+  <rect x="500" y="140" width="404" height="5" rx="2" fill="#009E73"/>
+  <text x="528" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1F2937">Six objectives</text>
+
+  <text x="528" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0072B2">1</text>
+  <text x="544" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">Integrate two historical and two updated sources</text>
+
+  <text x="528" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0072B2">2</text>
+  <text x="544" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">Idempotent historical, incremental and status modes</text>
+
+  <text x="528" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0072B2">3</text>
+  <text x="544" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">Quantify the real quality problems of the data</text>
+
+  <text x="528" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0072B2">4</text>
+  <text x="544" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">Group detections into fire events</text>
+
+  <text x="528" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0072B2">5</text>
+  <text x="544" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">Compare the present against a historical baseline</text>
+
+  <text x="528" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0072B2">6</text>
+  <text x="544" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">Communicate the indicator together with its limits</text>
+
+  <rect x="56" y="496" width="848" height="1" fill="#D8DEE6"/>
+  <text x="904" y="524" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">3 / 16</text>
+</svg>

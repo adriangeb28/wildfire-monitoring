@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="56" y="46" width="40" height="4" fill="#0072B2"/>
+  <text x="108" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">11 · DASHBOARD FOR THE TECHNICAL AUDIENCE</text>
+  <text x="56" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1F2937">Can I trust this data? One screen answers it</text>
+
+  <rect x="40" y="120" width="880" height="348" rx="6" fill="#F4F6F9"/>
+  <image x="52" y="126" width="856" height="336" href="../figures/governance_dashboard_full.png"/>
+
+  <text x="56" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">localhost:8050 · volume, completeness against a 95 % SLA, outlier rate, schema compliance and every KPI with its threshold</text>
+
+  <rect x="56" y="506" width="848" height="1" fill="#D8DEE6"/>
+  <text x="904" y="532" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">12 / 16</text>
+</svg>

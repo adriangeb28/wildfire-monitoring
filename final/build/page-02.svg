@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect x="0" y="0" width="960" height="540" fill="#FFFFFF"/>
+  <rect x="56" y="46" width="40" height="4" fill="#0072B2"/>
+  <text x="108" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0072B2">01 · THE PROBLEM</text>
+  <text x="56" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1F2937">A detection count without a baseline is not information</text>
+
+  <rect x="56" y="140" width="256" height="104" rx="6" fill="#F4F6F9"/>
+  <text x="76" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" fill="#0072B2">76 %</text>
+  <text x="76" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">of annual detections fall in January–April</text>
+
+  <rect x="328" y="140" width="256" height="104" rx="6" fill="#F4F6F9"/>
+  <text x="348" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" fill="#009E73">10×</text>
+  <text x="348" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">collapse between May and June</text>
+
+  <rect x="600" y="140" width="304" height="104" rx="6" fill="#F4F6F9"/>
+  <text x="620" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" fill="#E69F00">33</text>
+  <text x="620" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6C757D">department-level units to decide about</text>
+
+  <text x="56" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1F2937">The question the user actually asks</text>
+  <text x="56" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">Which departments need attention today, has this</text>
+  <text x="56" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">changed since last week, and can I trust the data</text>
+  <text x="56" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">in front of me?</text>
+
+  <text x="496" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1F2937">Why the raw count fails twice</text>
+  <text x="496" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">1 200 detections is ordinary in Vichada in February</text>
+  <text x="496" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1F2937">and extraordinary in Chocó in June.</text>
+  <text x="496" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6C757D">Vapour pressure deficit correlates +0.83 with daily</text>
+  <text x="496" y="398" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6C757D">detections, so a dry day is not the same as a bad day.</text>
+
+  <rect x="56" y="452" width="848" height="1" fill="#D8DEE6"/>
+  <text x="904" y="500" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6C757D">2 / 16</text>
+</svg>

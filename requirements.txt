@@ -1,10 +1,13 @@
 # Project dependencies for running the pipeline, tests and notebooks on the host.
 # The Airflow containers install docker/airflow/requirements.txt instead.
 # Install with:  python -m pip install -r requirements.txt
-pandas==3.1.1
+# pandas 3.1.1 ships no cp311 Windows wheel, so pip falls back to a source build and
+# the documented `pip install -r requirements.txt` never finishes on Windows.
+# 3.1.2 is the first patch with a binary wheel for every supported Python.
+pandas==3.1.2
 pyarrow==26.0.1
 numpy>=1.26
-requests>=2.32
+requests==2.34.2
 shapely>=2.0
 PyYAML>=6.0
 python-dotenv>=1.0
@@ -14,4 +17,5 @@ pytest>=8.0
 dash==4.5.2
 dash-bootstrap-components==2.0.4
 plotly==7.2.0
-requests==2.34.2
+# Gold layer: PySpark runs in local[*] mode and needs a JRE 17 on PATH.
+pyspark==3.5.3

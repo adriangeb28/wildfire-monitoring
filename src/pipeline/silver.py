@@ -13,9 +13,11 @@ Idempotency and failure safety
 * A record already seen with the same content_hash is dropped (duplicate from
   the polling overlap); with a different hash it is kept as ``revised``.
 * Parquet files are written first (temp name + rename), then the registry is
-  committed in one transaction. On start-up, Parquet files that the registry
-  does not know (left by a run that died before its commit) are removed, so a
-  crash can never leave duplicated rows in Silver.
+  committed in one transaction. On start-up, a Parquet file that the registry does
+  not know is removed **only if it is newer than the last committed run**, which is
+  the only window in which a run can have died between its write and its commit.
+  Older files with no registry entry (a fresh clone carries the Parquet samples but
+  not the git-ignored state database) are kept and logged, never deleted.
 
 File names: ``<topic>_YYYYMMDD_HHMMSS.parquet`` with the processing-run time
 (UTC). Topics: ``fire_detections``, ``weather_hourly``; rejected rows go to
@@ -71,16 +73,64 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
     return con
 
 
+def _looks_like_parquet(path: Path) -> bool:
+    """True when PyArrow can read the schema. A half-written file cannot be read."""
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:          # cannot tell, so do not destroy anything
+        return True
+    try:
+        pq.read_schema(path)
+        return True
+    except Exception:
+        return False
+
+
 def cleanup_orphans(con: sqlite3.Connection, silver_dir: Path | None = None) -> list[str]:
-    """Remove Parquet files that no committed run produced (crash between write and commit)."""
+    """Remove Parquet files a run wrote but never committed.
+
+    The registry lives in a git-ignored SQLite file, so on a fresh clone every
+    committed Parquet sample is unknown to it. Deleting on "unknown" therefore
+    destroyed the repository's own samples, which is exactly what happened once
+    already. A file is only an orphan when one of these holds:
+
+    * it is newer than the last committed run (the interval in which a run can have
+      died between its write and its commit), or
+    * PyArrow cannot read it, so it is a half-written leftover by definition.
+
+    Anything else is a committed sample that this state database simply has not
+    seen, and it is kept and logged.
+    """
     silver_dir = silver_dir or settings.SILVER_DIR
     known = {row[0] for row in con.execute("SELECT name FROM silver_file")}
-    removed = []
-    for path in list(silver_dir.glob("*.parquet")) + list((silver_dir / "_quarantine").glob("*.parquet")):
-        if path.name not in known:
+    newest = con.execute("SELECT MAX(run_ts) FROM silver_file").fetchone()[0]
+    cutoff = 0.0
+    if newest:
+        try:
+            cutoff = datetime.fromisoformat(str(newest)).timestamp()
+        except ValueError:
+            cutoff = 0.0
+
+    removed: list[str] = []
+    kept: list[str] = []
+    candidates = list(silver_dir.glob("*.parquet"))
+    quarantine = silver_dir / "_quarantine"
+    if quarantine.exists():
+        candidates += list(quarantine.glob("*.parquet"))
+    for path in candidates:
+        if path.name in known:
+            continue
+        newer_than_commit = cutoff and path.stat().st_mtime > cutoff
+        if newer_than_commit or not _looks_like_parquet(path):
             path.unlink()
             removed.append(path.name)
             log.warning("removed orphan silver file %s (its run never committed)", path.name)
+        else:
+            kept.append(path.name)
+    if kept:
+        log.info("kept %s Silver file(s) with no registry entry; the state database is not versioned, "
+                 "so these are committed samples, not orphans: %s",
+                 len(kept), ", ".join(sorted(kept)[:6]) + ("..." if len(kept) > 6 else ""))
     for tmp in silver_dir.rglob(".*.tmp"):
         tmp.unlink()
     return removed

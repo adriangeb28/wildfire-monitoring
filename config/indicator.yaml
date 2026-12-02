@@ -1,0 +1,98 @@
+# ---------------------------------------------------------------------------
+# config/indicator.yaml
+# The wildfire activity indicator, as configuration rather than code.
+#
+# The pipeline (src/pipeline/indicator.py) reads this file when it exists and
+# falls back to the same values as built-in defaults when it does not, so the
+# Spark job cannot fail because a config file is missing, and every threshold in
+# the report has exactly one editable home.
+#
+# Change a band here and the next `gold_processing` run produces different
+# `indicator_level` values; the sensitivity block below is what quantifies how
+# much the answer depends on these choices.
+# ---------------------------------------------------------------------------
+
+version: final-1.0
+
+# Five levels, ordered. The order is part of the contract: the dashboard and the
+# report both rely on it.
+levels: [Very low, Low, Normal, Elevated, Extreme]
+
+# Upper bound (inclusive) of `observed / expected` for each level. The last level
+# is open ended and is written as `null`.
+ratio_bands:
+  Very low: 0.50
+  Low: 0.90
+  Normal: 1.50
+  Elevated: 3.00
+  Extreme: null
+
+# Upper bound (inclusive) of the historical percentile for each level. Used when
+# a multi-year baseline exists, because a percentile is robust to the heavy tail
+# of fire counts in a way that a ratio is not.
+percentile_bands:
+  Very low: 10
+  Low: 25
+  Normal: 75
+  Elevated: 90
+  Extreme: 100
+
+# Dimensionless weather covariate. `expected = baseline * weather_factor`, and
+# the factor is 1.0 at the reference conditions below, so the baseline is only
+# adjusted when the day is unusual for that region.
+weather_model:
+  temp_ref_c: 28.0        # national mean of the daily maximum, 2018-2026
+  wind_ref_kmh: 5.0       # national mean of the daily maximum
+  precip_ref_mm: 0.0      # the reference day is dry
+  temp_div: 10.0
+  wind_div: 20.0
+  precip_div: 5.0
+  min_expected: 1.0       # a region-day cannot expect fewer than one detection
+
+# Alternate band sets for the sensitivity discussion. `reference` must repeat
+# `ratio_bands`; the other sets scale the band edges by +/-20 % or shift them by
+# half a level. The Gold job recounts how many region-days change level under
+# each set and publishes the share as `indicator_sensitivity_changed_pct`.
+sensitivity_bands:
+  reference:
+    Very low: 0.50
+    Low: 0.90
+    Normal: 1.50
+    Elevated: 3.00
+    Extreme: null
+  tight_20pct:
+    Very low: 0.40
+    Low: 0.72
+    Normal: 1.20
+    Elevated: 2.40
+    Extreme: null
+  loose_20pct:
+    Very low: 0.60
+    Low: 1.08
+    Normal: 1.80
+    Elevated: 3.60
+    Extreme: null
+  half_shifted:
+    Very low: 0.25
+    Low: 0.45
+    Normal: 0.75
+    Elevated: 1.50
+    Extreme: null
+
+# Which baseline the indicator is allowed to use, in order of preference. The
+# chosen one is recorded per row in the `indicator_basis` column.
+baseline_preference:
+  - historical_window   # multi-year archive, same calendar window, per sensor
+  - recent_window       # median of the region over the days present in Silver
+  - weather_only        # last resort; the dashboard must flag it
+
+# Minimum number of baseline years before the percentile scale is trusted.
+min_baseline_years: 5
+
+limitations:
+  - Detections are 375 m pixel flags, not fires; pixels are counted, not hectares.
+  - The weather term is a dimensionless covariate, not a fitted fire-weather index.
+  - One centroid value per region is not an area average (ERA5 cells are about 28 km).
+  - The percentile scale needs five or more baseline years to be stable.
+  - A region can be quiet overall and still hold one large fire; the aggregate hides it.
+  - The indicator describes anomalous activity relative to expectation. It is not a forecast.
