@@ -192,22 +192,22 @@
   <text x="1960" y="4040" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#1F2937">writing the canonical schema into PostGIS so Parquet becomes an</text>
   <text x="1960" y="4090" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#1F2937">export. Fit the weather term over a full multi-year panel.</text>
 
-  <rect x="120" y="4200" width="3540" height="3" fill="#D8DEE6"/>
-  <text x="120" y="4290" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#1F2937">References</text>
-  <text x="120" y="4360" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#1F2937">[1] NASA EOSDIS LANCE, Fire Information for Resource Management System (FIRMS): active fire data, area API and archive, 2026.</text>
-  <text x="120" y="4410" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#1F2937">[2] L. Giglio, W. Schroeder and C. O. Justice, “The Collection 6 MODIS active fire detection algorithm and fire products,” Remote Sens. Environ., 178, 2016.</text>
-  <text x="120" y="4460" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#1F2937">[3] H. Hersbach et al., “The ERA5 global reanalysis,” Q. J. R. Meteorol. Soc., 146(730), 2020. Weather data by Open-Meteo.com (CC-BY 4.0).</text>
+  <rect x="120" y="4200" width="3540" height="3" fill="#1F2937"/>
 
-  <rect x="120" y="4540" width="3540" height="3" fill="#1F2937"/>
+  <text x="120" y="4270" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#1F2937">The two dashboards</text>
+  <text x="120" y="4336" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#6C757D">Both read only the Gold Parquet datasets. Governance answers “can I trust this data”; storytelling answers “what changed, and where”.</text>
 
-  <text x="120" y="4630" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#1F2937">The two dashboards</text>
-  <text x="120" y="4696" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#6C757D">Both read only the Gold Parquet datasets. Governance answers “can I trust this data”; storytelling answers “what changed, and where”.</text>
+  <rect x="120" y="4360" width="1700" height="868" rx="14" fill="#F4F6F9"/>
+  <image x="138" y="4366" width="1664" height="856" href="../figures/governance_dashboard_full.png"/>
+  <text x="120" y="5274" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#6C757D">localhost:8050 · governance</text>
 
-  <rect x="120" y="4730" width="1700" height="868" rx="14" fill="#F4F6F9"/>
-  <image x="138" y="4736" width="1664" height="856" href="../figures/governance_dashboard_full.png"/>
-  <text x="120" y="5645" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#6C757D">localhost:8050 · governance</text>
+  <rect x="1960" y="4360" width="1700" height="868" rx="14" fill="#F4F6F9"/>
+  <image x="1978" y="4366" width="1664" height="856" href="../figures/storytelling_dashboard_full.png"/>
+  <text x="1960" y="5274" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#6C757D">localhost:8051 · monitoring</text>
 
-  <rect x="1960" y="4730" width="1700" height="868" rx="14" fill="#F4F6F9"/>
-  <image x="1978" y="4736" width="1664" height="856" href="../figures/storytelling_dashboard_full.png"/>
-  <text x="1960" y="5645" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#6C757D">localhost:8051 · monitoring</text>
+  <rect x="120" y="5314" width="3540" height="3" fill="#D8DEE6"/>
+  <text x="120" y="5390" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#1F2937">References</text>
+  <text x="120" y="5456" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#1F2937">[1] NASA EOSDIS LANCE, Fire Information for Resource Management System (FIRMS): active fire data, area API and archive, 2026.</text>
+  <text x="120" y="5506" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#1F2937">[2] L. Giglio, W. Schroeder and C. O. Justice, “The Collection 6 MODIS active fire detection algorithm and fire products,” Remote Sens. Environ., 178, 2016.</text>
+  <text x="120" y="5556" font-family="Segoe UI, Arial, sans-serif" font-size="32" fill="#1F2937">[3] H. Hersbach et al., “The ERA5 global reanalysis,” Q. J. R. Meteorol. Soc., 146(730), 2020. Weather data by Open-Meteo.com (CC-BY 4.0).</text>
 </svg>
