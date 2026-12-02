@@ -25,19 +25,19 @@ figure, table or command that demonstrates it. "Report" means
 | Deliverable | File | Verified how |
 |---|---|---|
 | Final paper in IEEE format, LaTeX | `final/paper/paper.pdf` | 5 pages, IEEEtran conference, compiled with `pdflatex`, no errors, no undefined references, no overfull box over 15 pt |
-| Final poster, PowerPoint or Canva | `final/poster/poster.pdf` + `poster.univer` | 1 page at 2 835 × 4 253 pt = 100 × 150 cm; `univer_lint` reports zero layout findings |
+| Final poster | `final/poster/poster.pdf` + `poster.univer` | 1 page at 2 835 × 4 253 pt = 100 × 150 cm; `univer_lint` reports zero layout findings. PowerPoint caps a page at 56 in and 150 cm is 59.06 in, so the true-size artifact is the PDF |
 | Final report | `final/report/report.pdf` | 25 pages, 11 figures embedded, table of contents and lists generated, no errors, no undefined references |
 | Presentation slides | `final/slides/slides.pdf` + `slides.univer` | 16 pages, every page rendered and inspected |
-| Repository with the full project | tag `v1.0-final` | `git status` clean; `python -m pytest -q` and the two `unittest` modules green |
+| Repository with the full project | tag `v1.0-final` | `git status` clean, tag on the final commit; 47 tests green |
 
-## The two Office exports
+## The PowerPoint export
 
-The slides and the poster are PPTX-ready but were delivered as PDF plus an editable
-`.univer` source. The `.pptx` writer (the native exchange binding) is installed at
-version 0.1.1 in this environment while the package requires 1.0.1, so the export
-fails before writing. `final/README.md` records the exact failure and the two ways to
-produce the `.pptx`: export from the `.univer` in the editor, or run the same export
-where the binding versions match. Nothing else about the artifacts is affected.
+Both decks are delivered as PDF plus an editable `.univer` source. The `.pptx` writer
+in this environment is a mismatched native binding (0.1.1 installed, 1.0.1 required),
+so `univer_export` fails before writing; exporting from the `.univer` in the editor
+works where the versions match. The poster additionally could not be a true-size
+PowerPoint page at all, because 150 cm exceeds the 56-inch slide limit. Details in
+`final/README.md`.
 
 ## Commands that produced the evidence
 

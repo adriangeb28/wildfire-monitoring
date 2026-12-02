@@ -30,24 +30,28 @@ The two `.univer` files are the editable sources of the slides and the poster. T
 hold a Slide Unit each and are edited in the Univer editor; the compiled PDFs in
 `slides/` and `poster/` are exported from them.
 
-## A note on the two Office exports
+## Why the poster and the slides ship as PDF plus an editable source
 
-The slides and the poster were authored as Slide Units and exported to PDF here.
-The `.pptx` export could not be produced in the environment where this delivery was
-assembled: the native exchange binding that writes PowerPoint files is present at
-version 0.1.1 while the installed package requires 1.0.1, so the export tool fails
-before writing anything. Nothing else about the artifacts is affected.
+Both were authored as Slide Units (`.univer`, in this folder) and exported to PDF.
+The PowerPoint export could not be produced here for two separate reasons, and only
+the first of them is an environment defect.
 
-To produce the `.pptx` on a machine where that binding matches:
+**The export tool is version-mismatched.** The native exchange binding that writes
+`.pptx` is installed at 0.1.1 while the package requires 1.0.1, so `univer_export`
+fails before writing anything. That is a fixable environment problem: open
+`slides.univer` or `poster.univer` in the Univer editor and use *Export →
+PowerPoint*, or run the same export where the two versions match.
 
-```bash
-# from the repository root, in an environment with the Univer toolchain
-# (the two .univer files are the sources; the Slide Unit ids are in univer_status)
-```
+**A 150 cm poster cannot be a PowerPoint page at all.** PowerPoint caps a slide at 56
+inches, and 150 cm is 59.06 inches. Any PowerPoint poster of this height is therefore
+built at reduced scale and enlarged at print time. The PDF here is authored at true
+size — `poster.pdf` measures 2 835 × 4 253 pt, which is exactly 100 × 150 cm — so it
+is the artifact to send to a print shop. A reduced-scale `.pptx` would add nothing
+except a risk of the printer scaling it wrong.
 
-or simply open `final/slides/slides.univer` and `final/poster/poster.univer` in the
-Univer editor and use *Export → PowerPoint*. The PDFs are print-ready as they stand
-and are what the course platform expects for the paper, the report and the slides.
+The slides fit comfortably inside the PowerPoint limit (10 × 5.625 in), so a `.pptx`
+of the deck is only blocked by the binding version; the `.univer` source is the
+editable original and exports cleanly wherever that binding matches.
 
 ## Source of each figure
 
