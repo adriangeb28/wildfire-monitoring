@@ -69,4 +69,6 @@ workshop_2/report/*.pdf
 
 # ----- Final delivery: rendered page screenshots (regenerate from the SVG sources) -----
 final/build/shots/
+# scratch containers used to round-trip an export; the design sources are final/*.univer
+final/build/*.univer
 .venv/

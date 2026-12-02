@@ -25,19 +25,24 @@ figure, table or command that demonstrates it. "Report" means
 | Deliverable | File | Verified how |
 |---|---|---|
 | Final paper in IEEE format, LaTeX | `final/paper/paper.pdf` | 5 pages, IEEEtran conference, compiled with `pdflatex`, no errors, no undefined references, no overfull box over 15 pt |
-| Final poster | `final/poster/poster.pdf` + `poster.univer` | 1 page at 2 835 × 4 253 pt = 100 × 150 cm; `univer_lint` reports zero layout findings. PowerPoint caps a page at 56 in and 150 cm is 59.06 in, so the true-size artifact is the PDF |
+| Final poster | `final/poster/poster.pdf` (true size) + `poster/poster.pptx` (editable, half scale) | PDF is 1 page at 2 835 × 4 253 pt = 100 × 150 cm, `univer_lint` zero findings; PPTX package validated, 1 slide at 50 × 75 cm to print at 200 % |
 | Final report | `final/report/report.pdf` | 25 pages, 11 figures embedded, table of contents and lists generated, no errors, no undefined references |
-| Presentation slides | `final/slides/slides.pdf` + `slides.univer` | 16 pages, every page rendered and inspected |
+| Presentation slides | `final/slides/slides.pdf` + `slides/slides.pptx` | PDF 16 pages, every page rendered and inspected; PPTX 16 slides, package validated, text runs equal to the SVG source on all 16 pages |
 | Repository with the full project | tag `v1.0-final` | `git status` clean, tag on the final commit; 47 tests green |
 
-## The PowerPoint export
+## The PowerPoint files
 
-Both decks are delivered as PDF plus an editable `.univer` source. The `.pptx` writer
-in this environment is a mismatched native binding (0.1.1 installed, 1.0.1 required),
-so `univer_export` fails before writing; exporting from the `.univer` in the editor
-works where the versions match. The poster additionally could not be a true-size
-PowerPoint page at all, because 150 cm exceeds the 56-inch slide limit. Details in
-`final/README.md`.
+Both decks are editable `.pptx` generated from the SVG sources by
+`tools/build_pptx.py` and validated by `tools/check_pptx.py` (content types,
+relationship targets, `r:id` resolution, slide ids, master and layout children, theme
+colours). Neither was opened in PowerPoint here — this environment has no Office — so
+that is the one claim the checks cannot make.
+
+The poster `.pptx` is at half scale (50 × 75 cm) because PowerPoint caps a page at 56
+inches and 150 cm is 59.06; print it at 200 %. The true-size artifact is the PDF.
+The Univer editor's own `.pptx` export is unavailable here because its native exchange
+binding is at 0.1.1 while the package requires 1.0.1, which is why the PPTX is
+generated from SVG instead.
 
 ## Commands that produced the evidence
 
@@ -46,5 +51,8 @@ python tools/build_calendar_baseline.py        # 192 rows, 32 regions, 2019-2024
 python tools/validate_baseline_reference.py    # 30/30 percentile agreement
 python -m unittest tests.test_indicator tests.test_baseline   # 26 tests, green
 python tools/check_dashboard_wiring.py         # 2 apps, 23 names, wiring OK
+python tools/build_pptx.py --svg final/build/page-*.svg --out final/slides/slides.pptx
+python tools/build_pptx.py --svg final/build/poster.svg --out final/poster/poster.pptx --scale 0.5
+python tools/check_pptx.py final/slides/slides.pptx final/poster/poster.pptx
 python -m pytest -q                            # 21 pipeline tests in the container
 ```

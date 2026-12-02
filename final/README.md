@@ -5,9 +5,9 @@ Five artifacts, all in English, all rebuildable from this repository.
 | # | Artifact | File | Status |
 |---|---|---|---|
 | 1 | IEEE paper (5 pages, IEEEtran) | [`paper/paper.pdf`](paper/paper.pdf) · source [`paper/paper.tex`](paper/paper.tex) | PDF compiled and verified |
-| 2 | Poster (100 × 150 cm) | [`poster/poster.pdf`](poster/poster.pdf) · editable source [`poster.univer`](poster.univer) | PDF verified at 2 835 × 4 253 pt = 100 × 150 cm |
+| 2 | Poster (100 × 150 cm) | [`poster/poster.pdf`](poster/poster.pdf) at true size, [`poster/poster.pptx`](poster/poster.pptx) editable at half scale · design source [`poster.univer`](poster.univer) | PDF 2 835 × 4 253 pt = 100 × 150 cm; PPTX package validated, 1 slide at 50 × 75 cm |
 | 3 | Final technical report (25 pages) | [`report/report.pdf`](report/report.pdf) · source [`report/report.tex`](report/report.tex) | PDF compiled and verified |
-| 4 | Presentation slides (16 slides) | [`slides/slides.pdf`](slides/slides.pdf) · editable source [`slides.univer`](slides.univer) | PDF verified, all pages reviewed |
+| 4 | Presentation slides (16 slides) | [`slides/slides.pdf`](slides/slides.pdf), [`slides/slides.pptx`](slides/slides.pptx) editable · design source [`slides.univer`](slides.univer) | PDF verified, all pages reviewed; PPTX package validated, 16 slides |
 | 5 | Repository | this repository, tag `v1.0-final` | see the checklist |
 
 `checklist.md` maps every point of the 100-point final rubric to the file, figure,
@@ -30,28 +30,36 @@ The two `.univer` files are the editable sources of the slides and the poster. T
 hold a Slide Unit each and are edited in the Univer editor; the compiled PDFs in
 `slides/` and `poster/` are exported from them.
 
-## Why the poster and the slides ship as PDF plus an editable source
+## The PowerPoint files, and why the poster ships twice
 
-Both were authored as Slide Units (`.univer`, in this folder) and exported to PDF.
-The PowerPoint export could not be produced here for two separate reasons, and only
-the first of them is an environment defect.
+Both decks exist as editable `.pptx` **and** as PDF:
 
-**The export tool is version-mismatched.** The native exchange binding that writes
-`.pptx` is installed at 0.1.1 while the package requires 1.0.1, so `univer_export`
-fails before writing anything. That is a fixable environment problem: open
-`slides.univer` or `poster.univer` in the Univer editor and use *Export →
-PowerPoint*, or run the same export where the two versions match.
+| Deck | Editable | Print-ready |
+|---|---|---|
+| Slides | `slides/slides.pptx` — 16 slides, every text box a real shape | `slides/slides.pdf` |
+| Poster | `poster/poster.pptx` — 1 slide at 50 × 75 cm | `poster/poster.pdf` — 100 × 150 cm |
 
-**A 150 cm poster cannot be a PowerPoint page at all.** PowerPoint caps a slide at 56
-inches, and 150 cm is 59.06 inches. Any PowerPoint poster of this height is therefore
-built at reduced scale and enlarged at print time. The PDF here is authored at true
-size — `poster.pdf` measures 2 835 × 4 253 pt, which is exactly 100 × 150 cm — so it
-is the artifact to send to a print shop. A reduced-scale `.pptx` would add nothing
-except a risk of the printer scaling it wrong.
+The `.pptx` files are generated from the same SVG sources by
+[`tools/build_pptx.py`](../tools/build_pptx.py), which writes the Open XML package
+directly: each `<rect>`, `<text>`, `<line>` and `<image>` becomes a real shape with a
+real text run, so the deck stays editable in PowerPoint rather than being a picture of
+a slide. [`tools/check_pptx.py`](../tools/check_pptx.py) then validates the package —
+content types, relationship targets, `r:id` resolution, slide count and id range, the
+required master and layout children, the theme colour set — and a fidelity check
+confirms that all 16 pages carry exactly the same number of text runs as their SVG
+source. Neither file has been opened in PowerPoint here, because this environment has
+no Office; that is the one claim these checks cannot make.
 
-The slides fit comfortably inside the PowerPoint limit (10 × 5.625 in), so a `.pptx`
-of the deck is only blocked by the binding version; the `.univer` source is the
-editable original and exports cleanly wherever that binding matches.
+**The poster is deliberately at half scale.** 150 cm is 59.06 inches and PowerPoint
+caps a slide at 56, so a true-size PowerPoint poster is impossible. `poster.pptx` is
+authored at 50 × 75 cm with identical proportions: print or export it at **200 %** to
+get the 100 × 150 cm original. `poster.pdf` is already at true size (2 835 × 4 253 pt)
+and is the file to send to a print shop.
+
+The `.univer` files remain the design sources, and the Univer editor's own
+*Export → PowerPoint* is unavailable in this environment because its native exchange
+binding is at 0.1.1 while the package requires 1.0.1 — which is exactly why the PPTX
+is generated from SVG by the tool above instead.
 
 ## Source of each figure
 

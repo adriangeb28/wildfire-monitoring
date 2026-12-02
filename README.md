@@ -90,9 +90,15 @@ rubric in [`final/checklist.md`](final/checklist.md).
 | Artifact | File |
 |---|---|
 | IEEE paper (5 pp, IEEEtran) | [`final/paper/paper.pdf`](final/paper/paper.pdf) |
-| Poster (100 × 150 cm) | [`final/poster/poster.pdf`](final/poster/poster.pdf), editable source [`final/poster.univer`](final/poster.univer) |
+| Poster (100 × 150 cm), editable at half scale | [`final/poster/poster.pdf`](final/poster/poster.pdf), [`final/poster/poster.pptx`](final/poster/poster.pptx) |
 | Integrated technical report (25 pp) | [`final/report/report.pdf`](final/report/report.pdf) |
-| Presentation slides (16) | [`final/slides/slides.pdf`](final/slides/slides.pdf), editable source [`final/slides.univer`](final/slides.univer) |
+| Presentation slides (16), editable | [`final/slides/slides.pdf`](final/slides/slides.pdf), [`final/slides/slides.pptx`](final/slides/slides.pptx) |
+
+The two `.pptx` files are generated from the same SVG page sources by
+[`tools/build_pptx.py`](tools/build_pptx.py) and validated by
+[`tools/check_pptx.py`](tools/check_pptx.py); the design sources are
+[`final/slides.univer`](final/slides.univer) and
+[`final/poster.univer`](final/poster.univer).
 
 This delivery also added, beyond the workshops: a parameterised indicator in
 [`config/indicator.yaml`](config/indicator.yaml) with its definition in
