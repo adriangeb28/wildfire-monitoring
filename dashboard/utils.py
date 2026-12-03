@@ -73,7 +73,45 @@ def load_latest_gold(prefix: str) -> tuple[pd.DataFrame, str]:
     if not files:
         return pd.DataFrame(), f"no {prefix}_*.parquet in {GOLD_DIR.name}/"
     latest = files[-1]
-    return pd.read_parquet(latest), latest.name
+    return _upgrade_legacy(prefix, pd.read_parquet(latest)), latest.name
+
+
+def _upgrade_legacy(prefix: str, df: pd.DataFrame) -> pd.DataFrame:
+    """Add the columns the final dashboard reads to a Gold file written before them.
+
+    The Gold files committed from the Workshop 3 and 4 runs predate `indicator_level`,
+    `indicator_basis` and, in some runs, `region_id`. Without this step the storytelling
+    callback raised a KeyError and the whole page stayed blank. The values are derived,
+    never invented: `indicator_level` is the same column the older runs called
+    `anomaly_level`, those runs always used the recent-window baseline, and `region_id`
+    comes from the region name through the reference boundary layer.
+    """
+    if prefix != "storytelling" or df.empty:
+        return df
+    df = df.copy()
+    if "indicator_level" not in df.columns and "anomaly_level" in df.columns:
+        df["indicator_level"] = df["anomaly_level"]
+    if "anomaly_level" not in df.columns and "indicator_level" in df.columns:
+        df["anomaly_level"] = df["indicator_level"]
+    if "indicator_basis" not in df.columns:
+        df["indicator_basis"] = "recent_window"
+    if "region_id" not in df.columns and "region_name" in df.columns:
+        names = _region_name_to_id()
+        df["region_id"] = df["region_name"].map(lambda n: names.get(_fold(n)))
+    return df
+
+
+def _fold(text) -> str:
+    import unicodedata
+
+    text = unicodedata.normalize("NFKD", str(text))
+    return "".join(c for c in text if not unicodedata.combining(c)).strip().lower()
+
+
+def _region_name_to_id() -> dict:
+    geo = load_region_geojson() or {"features": []}
+    return {_fold(f["properties"].get("shapeName")): f["properties"].get("shapeISO")
+            for f in geo.get("features", [])}
 
 
 def load_gold_or_none(prefix: str) -> tuple[pd.DataFrame | None, str]:
@@ -86,7 +124,7 @@ def load_gold_or_none(prefix: str) -> tuple[pd.DataFrame | None, str]:
     if not files:
         return None, f"no {prefix}_*.parquet"
     latest = files[-1]
-    return pd.read_parquet(latest), latest.name
+    return _upgrade_legacy(prefix, pd.read_parquet(latest)), latest.name
 
 
 def missing_dataset_card(title: str, detail: str) -> dbc.Card:
